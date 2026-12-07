@@ -1,0 +1,732 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\dimH}{\dim_{\mathrm{H}}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\1}{\mathbf{1}}
+
+\title[Deterministic frontier dimension in Poissonian colouring]{A deterministic Hausdorff dimension for the frontier in Poissonian colouring}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+We study nearest-predecessor Poissonian colouring of the unit cube $[0,1]^d$ ($d\ge 2$) started from any finite deterministic set of distinct red and blue seeds. We prove that the Hausdorff dimension of the limiting two-colour frontier $F_\infty = \overline{R}_\infty \cap \overline{B}_\infty$ is almost surely a deterministic constant $D_d \in (d-1, d)$ depending only on $d$. For finite seeds in the cube this answers the question going back to Preater (2009), Aldous (2018) and Basdevant, Blanc, Curien, and Singh (2023). The same constant holds for every finite two-colour seed configuration, is attained locally in every relatively open set meeting $F_\infty$, and equals the local Hausdorff dimension of the union of all finite-cut clan interfaces. We also obtain a random-recolouring recovery formula, the bottleneck (min-cut/max-spanning-tree) identity of Edmonds and Fulkerson for the least cut dimension, and almost-sure local invariance plus local $\beta$-H\"older total-variation continuity of the colour regions under seed perturbations.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Fix an integer dimension $d \ge 2$ and let $\Xi_0 \subset [0,1]^d$ be a finite deterministic set of distinct initial sites (seeds), partitioned into nonempty sets of red and blue sites. Let $X_1, X_2, \ldots$ be independent uniformly distributed points in $[0,1]^d$. Equivalently, we may realize the arrivals in continuous time as a homogeneous unit-intensity Poisson point process $\Pi$ on $[0,1]^d \times (0,\infty)$, ordered by arrival time $0 < \tau_1 < \tau_2 < \cdots$, with the seeds in $\Xi_0$ placed at time $0$; the spatial sequence $(X_n)_{n\ge 1}$ ordered by arrival time has the exact distribution of i.i.d.\ uniform points in $[0,1]^d$. Recursively for $n \ge 1$, the site $X_n$ chooses as its parent the unique site in $\Xi_0 \cup \{X_1, \ldots, X_{n-1}\}$ minimizing Euclidean distance to $X_n$ (almost surely all pairwise distances are distinct, so no ties occur) and inherits its parent's colour.
+
+Write $R_\infty$ and $B_\infty$ for the sets of all red and blue sites (including the initial seeds), $\overline{R}_\infty$ and $\overline{B}_\infty$ for their closures in $[0,1]^d$, and
+\[
+ F_\infty = \overline{R}_\infty \cap \overline{B}_\infty
+\]
+for the limiting two-colour frontier. The model was introduced independently by Preater~\cite{Preater09} and Aldous~\cite{Aldous18}; see also Penrose and Wade~\cite[Section~7.6.8]{PW09}. Preater studied the unit disc with a black centre and a white boundary circle, showed that in this configuration the frontier is closed, nowhere dense and of zero Lebesgue measure~\cite[Theorem~2]{Preater09}, and asked for the (presumably degenerate) distribution of its Hausdorff dimension~\cite[Problem~3]{Preater09}. Aldous~\cite[Section~1]{Aldous18} defined the model with finitely many seeds in the unit square, introduced the colourings obtained by giving all particles present at a fixed time different colours (the cut clans of Section~\ref{sec:clans}), proved a bound on ancestor displacement~\cite[Proposition~4]{Aldous18}, studied a self-similar planar partition started from infinitely many seeds, and conjectured that its boundaries have a non-random fractal dimension~\cite[Section~1.1]{Aldous18}. Lichev and Mitsche~\cite{LM21} investigated the structure of the underlying nearest-neighbour tree and Basdevant and Singh~\cite{BS26} studied nearest-neighbour colouring on discrete trees. For the finite-seed Euclidean model in $[0,1]^d$ ($d \ge 2$), Basdevant, Blanc, Curien, and Singh~\cite[Theorem~1.1, Propositions~2.4 and~3.8]{BBCS23} proved that
+\[
+ d - 1 < \dimH F_\infty < d \qquad \text{almost surely,}
+\]
+and noted in the discussion preceding Open Question~1.2 (\cite[p.~1567]{BBCS23}) that the existence of a zero--one law for $\dimH F_\infty$ remained open. Theorem~\ref{thm:main} answers this question, and the finite-seed cube form of the questions of Preater and Aldous for the Hausdorff dimension. It does not cover Preater's disc configuration, in which the white native set is the whole boundary circle, or Aldous's whole-plane conjecture, which is conditional on his Conjecture~3.
+
+To analyze the frontier through its finite-time genealogy, consider any integer arrival cut $n \ge 0$, at which the set of present sites is $V_n = \Xi_0 \cup \{X_1, \ldots, X_n\}$. Assign every site $i \in V_n$ its own distinct label, and let every subsequent arrival $X_m$ ($m > n$) inherit the label of its nearest predecessor. Write $C_i(n)$ for the closure in $[0,1]^d$ of the set of all sites (including $i$ itself) carrying label $i$, and define the cut-$n$ interface and the union of all finite-cut clan interfaces by
+\[
+ S_n = \bigcup_{\substack{i,j \in V_n \\ i \ne j}} \bigl(C_i(n) \cap C_j(n)\bigr),
+ \qquad
+ S = \bigcup_{n \ge 0} S_n.
+\]
+Because each initial site carries its own label at cut $0$, every pair of opposite-colour closures at cut $0$ is included in $S_0$, so $F_\infty \subseteq S_0 \subseteq S$, with $F_\infty = S_0$ when $|\Xi_0| = 2$. Our main theorem settles the zero--one question globally, locally, and across all finite initial configurations.
+
+\begin{theorem}[Zero--one law, seed independence, and local dimension]\label{thm:main}
+For every dimension $d \ge 2$, there exists a deterministic constant $D_d \in (d-1, d)$, depending only on $d$, such that for every finite deterministic set $\Xi_0 \subset [0,1]^d$ of distinct sites containing both colours, almost surely:
+\begin{enumerate}
+\item[(a)] $\dimH F_\infty = D_d$;
+\item[(b)] simultaneously for every relatively open subset $U \subseteq [0,1]^d$ with $F_\infty \cap U \ne \emptyset$,
+\[
+ \dimH(F_\infty \cap U) = D_d;
+\]
+\item[(c)] simultaneously for every nonempty open ball $U \subset [0,1]^d$,
+\[
+ \dimH(S \cap U) = D_d.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Value of $D_d$ and Open Question~1.2 of~\cite{BBCS23}]\label{rem:value}
+The proof of Theorem~\ref{thm:main} does not identify the exact numerical value of $D_d$; the strict inequalities $d-1 < D_d < d$ rely on the bounds of Basdevant, Blanc, Curien, and Singh~\cite{BBCS23} (Proposition~3.8 for the lower bound and Lemma~2.1 for the upper bound). In $d=2$, finite-resolution box-count simulations summarized in Section~\ref{sec:numerics} yield slopes around $1.15\text{--}1.19$. Open Question~1.2 of~\cite{BBCS23} (whether the frontier can be covered by curves) is not addressed here.
+\end{remark}
+
+Two further structural properties follow from the same genealogy and copying framework.
+
+\begin{theorem}[Random recolouring and cut bottleneck identity]\label{thm:recolour}
+Fix a finite deterministic configuration $\Xi_0 \subset [0,1]^d$ ($d \ge 2$) with at least two distinct sites.
+\begin{enumerate}
+\item[(a)] For each integer cut $n \ge 1$, independently assign each site in $V_n$ red or blue by independent fair coins (independently across cuts) and propagate colours along the same fixed genealogy, obtaining a two-colour frontier $F_n'$. Conditional on the genealogy, almost surely
+\[
+ \limsup_{n\to\infty} \dimH(F_n' \cap U) = D_d
+\]
+simultaneously for every nonempty open ball $U \subset [0,1]^d$; in particular, $\limsup_{n\to\infty} \dimH F_n' = D_d$.
+\item[(b)] For each cut $n \ge 0$, assign each unordered pair $\{i,j\} \subset V_n$ the weight $w_{ij}(n) = \dimH(C_i(n) \cap C_j(n))$ (with $w_{ij}(n) = 0$ if $C_i(n) \cap C_j(n) = \emptyset$), and let $L_n$ be the minimum of $\dimH F$ over all nonconstant red/blue colourings of $V_n$ propagated along the genealogy. Then
+\[
+ L_n
+ = \min_{\emptyset \ne A \subsetneq V_n} \max_{i \in A,\, j \notin A} w_{ij}(n)
+ = \max_{T} \min_{ij \in T} w_{ij}(n),
+\]
+where the second maximum runs over all spanning trees $T$ on $V_n$. Moreover, $(L_n)_{n\ge 0}$ is nonincreasing, its limit $L = \lim_{n\to\infty} L_n$ is deterministic, and almost surely $L_n = L = D_d$ for every $n \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) is a divide-and-colour construction in the sense of H\"aggstr\"om~\cite{Hag01} on the partition into cut clans, and the second equality in part~(b) is an instance of the bottleneck theorem of Edmonds and Fulkerson~\cite{EF70}, since spanning trees and minimal cuts of a connected graph are blocking clutters.
+
+
+We also establish almost-sure local invariance and quantitative total-variation continuity of the two-seed colour regions under perturbations of the initial seeds.
+
+\begin{theorem}[Stability and H\"older continuity under seed motion]\label{thm:stability}
+Consider the two-seed process in $[0,1]^d$ ($d \ge 2$) with distinct seeds $z_1 \ne z_2$.
+\begin{enumerate}
+\item[(a)] Suppose $z_1, z_2 \in (0,1)^d$. Almost surely there exists a random $\eta > 0$ such that moving $z_1$ and $z_2$ to any $z_1', z_2' \in [0,1]^d$ with $|z_1' - z_1| < \eta$ and $|z_2' - z_2| < \eta$, under the same rain sequence $(X_n)_{n\ge 1}$, leaves the entire pair of limiting closed colour sets $(\overline{R}_\infty, \overline{B}_\infty)$ unchanged. In particular, the joint law of $(\overline{R}_\infty, \overline{B}_\infty)$ and the law of $F_\infty$ vary continuously in total variation with $(z_1, z_2) \in ((0,1)^d)^2$.
+\item[(b)] Let $p_d \in (0,1)$ be the history-independent probability lower bound for the annular shielding event in~\cite[Lemma~2.1 and Remark~2.2]{BBCS23}, and put
+\[
+ \alpha = -\frac{\log(1 - p_d)}{\log 8} > 0,
+ \qquad
+ \beta = \frac{\alpha}{1 + \alpha} \in (0, 1).
+\]
+For every $\rho > 0$ there exists a constant $C_{d,\rho} < \infty$ such that whenever $|z_1 - z_2| \ge \rho$, $\dist(z_i, \partial[0,1]^d) \ge \rho/2$ for $i = 1, 2$, and $\delta > 0$ is sufficiently small, under the common-rain coupling, with probability at least $1 - C_{d,\rho} \delta^\beta$ the pair $(\overline{R}_\infty, \overline{B}_\infty)$ is unchanged simultaneously for all $z_1', z_2' \in [0,1]^d$ with $|z_1' - z_1| \le \delta$ and $|z_2' - z_2| \le \delta$. Consequently, the joint law of $(\overline{R}_\infty, \overline{B}_\infty)$ and the law of $F_\infty$ are locally $\beta$-H\"older continuous in total variation on $\{(z_1, z_2) \in ((0,1)^d)^2 : z_1 \ne z_2\}$.
+\end{enumerate}
+\end{theorem}
+
+The main obstacle in proving a zero--one law for $F_\infty$ directly from Hewitt--Savage invariance is that permuting early arrivals can merge or split the clans inherited by the original two colours: while the union $S$ of all finite-cut interfaces is permutation-invariant, a late interface inside $S$ can be hidden in $F_\infty$ if both of its ancestor clans inherit the same original colour. To overcome this, we first prove Theorem~\ref{thm:main}(c) for $S$ using Hewitt--Savage invariance, a late-ancestry displacement bound, and a uniform-in-$n$ upper bound from the annular shielding lemma of~\cite{BBCS23}. We then show that any positive-probability localized clan interface of dimension exceeding $t$ can be transplanted into an arbitrary finite receiving history containing both colours: tracing the two responsible cut sites back to their last exterior parents (gates) outside a local ball $K$, we route red and blue wires from a separated receiving pair along outward rays behind the gates so that every nearest-parent comparison inside $K$ is preserved, while sampling the interior cut sites and independent future rain on a set of positive product measure. This yields a uniform conditional probability $p_t > 0$ from every finite history, and L\'evy's upward martingale convergence theorem forces probability $1$.
+
+The paper is organized as follows. Section~\ref{sec:clans} establishes measurability, the late-ancestry displacement bound, the multi-label shielding lemma, and Theorem~\ref{thm:main}(c) for the union $S$. Section~\ref{sec:copying} carries out the two-chain copying construction and proves Theorem~\ref{thm:main}(a). Section~\ref{sec:local} localizes the copying argument via a contracting pair-improvement step to prove Theorem~\ref{thm:main}(b), and proves Theorem~\ref{thm:recolour}. Section~\ref{sec:stability} proves Theorem~\ref{thm:stability}. Section~\ref{sec:numerics} summarizes finite-size numerical checks of box-count slopes, gate copying, and disk localization.
+
+\section{Measurability, late ancestry, and the union of cut interfaces}\label{sec:clans}
+
+Throughout the paper, $B(x,r) = \{y \in \R^d : |y - x| < r\}$ denotes the open Euclidean ball of radius $r$ about $x$, $\overline{B}(x,r)$ its closure, and $v_d = \vol(B(0,1))$ the volume of the unit ball in $\R^d$.
+
+\begin{lemma}[Measurability of interface dimensions]\label{lem:meas}
+For every integer cut $n \ge 0$, every pair of sites $i, j \in V_n$, and every compact set $H \subseteq [0,1]^d$ or relatively open set $U \subseteq [0,1]^d$, the random variables $\dimH(C_i(n) \cap C_j(n) \cap H)$, $\dimH(S_n \cap U)$, $\dimH(S \cap U)$, and $\dimH(F_\infty \cap U)$ are measurable with respect to the $\sigma$-algebra generated by the arrival sequence $(X_m)_{m\ge 1}$.
+\end{lemma}
+
+For compact sets, Borel measurability of the Hausdorff dimension is due to Mattila and Mauldin~\cite{MM97}; we include a direct proof for the sets at hand.
+
+
+\begin{proof}
+All finite nearest-parent decisions are measurable functions of $(X_m)_{m\ge 1}$, so the indicator that $X_m$ inherits label $i$ is measurable for every $m > n$. Since $C_i(n)$ is the closure of the countable set of sites inheriting label $i$, for each fixed $x \in \R^d$ the distance $\dist(x, C_i(n))$ is an infimum over countably many measurable random variables and is therefore measurable.
+
+For any fixed nonempty compact set $M \subseteq [0,1]^d$, the function $f(x) = \max\bigl(\dist(x, C_i(n)), \allowbreak \dist(x, C_j(n))\bigr)$ is continuous on $M$. Since $C_i(n)$ and $C_j(n)$ are closed, $C_i(n) \cap C_j(n) \cap M = \emptyset$ if and only if
+\[
+ \inf_{x \in D_M} \max\bigl(\dist(x, C_i(n)), \dist(x, C_j(n))\bigr) > 0,
+\]
+where $D_M$ is any fixed countable dense subset of $M$. Thus the event $\{C_i(n) \cap C_j(n) \cap M = \emptyset\}$ is measurable.
+
+Now fix a compact set $H \subseteq [0,1]^d$ and write $K_{ij} = C_i(n) \cap C_j(n) \cap H$. For any $s \ge 0$, $\delta > 0$, and $\varepsilon > 0$, compactness of $K_{ij}$ implies that the $\delta$-approximate $s$-dimensional spherical premeasure (covers by balls; it satisfies $\mathcal{H}^s_\delta\le\mathcal{S}^s_\delta\le 2^s\mathcal{H}^s_\delta$, so it has the same null sets and gives the same dimension) satisfies $\mathcal{S}^s_\delta(K_{ij}) < \varepsilon$ if and only if there exists a finite collection of open balls $B(q_1, r_1), \ldots, B(q_L, r_L)$ with rational centres $q_\ell \in \Q^d$, rational radii $r_\ell \in \Q_{>0}$, diameters $2 r_\ell < \delta$, and $\sum_{\ell=1}^L (2 r_\ell)^s < \varepsilon$, such that $K_{ij} \subseteq \bigcup_{\ell=1}^L B(q_\ell, r_\ell)$. The inclusion $K_{ij} \subseteq \bigcup_{\ell=1}^L B(q_\ell, r_\ell)$ is equivalent to $C_i(n) \cap C_j(n) \cap M = \emptyset$ for the compact set $M = H \setminus \bigcup_{\ell=1}^L B(q_\ell, r_\ell)$, which is measurable by the preceding paragraph. Taking the countable union over all such finite rational covers shows that $\{\mathcal{S}^s_\delta(K_{ij}) < \varepsilon\}$ is measurable. Letting $\delta \downarrow 0$ along rationals gives measurability of $\mathcal{H}^s(K_{ij})$, and testing rational $s$ gives measurability of $\dimH(K_{ij})$.
+
+Finally, any relatively open $U \subseteq [0,1]^d$ is a countable union of compact subsets of $U$, and $F_\infty$, $S_n$, and $S$ are finite or countable unions of pairwise clan intersections. Countable stability of Hausdorff dimension therefore yields measurability of $\dimH(S_n \cap U)$, $\dimH(S \cap U)$, and $\dimH(F_\infty \cap U)$.
+\end{proof}
+
+We next bound the total Euclidean length of late ancestral chains, uniformly over all starting sites and times in a cube or a ball.
+
+\begin{lemma}[Late-ancestry displacement bound]\label{lem:disp}
+Let $A \subset \R^d$ ($d \ge 2$) be either a closed axis-aligned cube or a closed Euclidean ball, with finitely many initial sites placed in $A$ at time $0$, and run nearest-predecessor Poisson colouring driven by a homogeneous unit-intensity Poisson point process on $A \times (0,\infty)$. There is a deterministic constant $C_A < \infty$ (depending only on $d$ and $A$) such that almost surely there is a finite random integer $k_0 \ge 1$ such that for every $k \ge k_0$, every parent chain traced backwards from any arrival at time $\ge 2^k$ to its first site of time $\le 2^k$ has total Euclidean edge length (including the edge entering time $\le 2^k$) at most
+\begin{equation}\label{eq:disp}
+ C_A \, k^{1 + 1/d} \, 2^{-k/d}.
+\end{equation}
+\end{lemma}
+
+Lemma~\ref{lem:disp} is an almost sure form, uniform over all late chains and valid in every $d\ge2$, of Aldous's bound on ancestor displacement~\cite[Proposition~4]{Aldous18}, which is a distributional statement in the whole plane.
+
+
+\begin{proof}
+For each integer $j \ge 1$, set $r_j = C (j 2^{-j})^{1/d}$, where $C > 0$ will be chosen large depending only on $d$ and $A$. Because $A$ is either a closed cube or a closed ball, there exist constants $c_1, r_0 > 0$ (depending on $d$ and $A$) such that $\vol(B(x, \rho) \cap A) \ge c_1 \rho^d$ for every $x \in A$ and every $\rho \in (0, r_0]$. For all sufficiently large $j$ (so that $r_j / 2 \le r_0$), cover $A$ by a deterministic net $N_j \subset A$ of cardinality $|N_j| = O(r_j^{-d})$ such that every point of $A$ lies within distance $r_j/2$ of some point of $N_j$ (for a cube, a regular grid of spacing $r_j/(2\sqrt{d})$ suffices). If every ball $B(y, r_j/2) \cap A$ ($y \in N_j$) contains at least one rain arrival by time $2^j$, then every point $x \in A$ lies within distance $r_j$ of an arrival at time $\le 2^j$, so the arrivals up to time $2^j$ form an $r_j$-net of $A$. By a union bound, the probability that this $r_j$-net property fails at time $2^j$ is at most
+\[
+ |N_j| \exp\bigl(-2^j \cdot c_1 (r_j/2)^d\bigr)
+ = O\bigl(r_j^{-d} \exp(-c_2 C^d j)\bigr)
+ = O\bigl(j^{-1} 2^j \exp(-c_2 C^d j)\bigr),
+\]
+where $c_2 = c_1 2^{-d} > 0$. Choosing $C$ large enough that $c_2 C^d > \log 2 + 1$ makes this bound summable in $j$. By the Borel--Cantelli lemma, almost surely for all sufficiently large $j$ the sites present at time $2^j$ form an $r_j$-net of $A$ (adding finitely many initial sites can only decrease nearest-predecessor distances). Consequently, every parent edge whose child arrives during $[2^j, 2^{j+1})$ has Euclidean length at most $r_j$.
+
+Next, for $j \ge 1$ and an integer $h \ge 2$, let $M_{j,h}$ be the number of ordered $h$-tuples of distinct arrivals $(y_1, t_1), \ldots, (y_h, t_h)$ in $A \times [2^j, 2^{j+1})$ satisfying $2^j \le t_1 < t_2 < \cdots < t_h < 2^{j+1}$ and $|y_{i+1} - y_i| \le r_j$ for all $1 \le i \le h-1$. By the Mecke (factorial-moment) formula~\cite[Theorems~4.1 and~4.4]{LP17} for the unit-intensity Poisson point process on $A \times [2^j, 2^{j+1})$, the ordered-time simplex has $h$-dimensional volume $(2^j)^h / h!$, the first spatial point ranges over $A$, and each subsequent spatial point lies in $B(y_i, r_j)$, giving
+\[
+ \E[M_{j,h}]
+ \le \frac{(2^j)^h}{h!} \, \vol(A) \, (v_d r_j^d)^{h-1}
+ = \vol(A) \, 2^j \, \frac{(v_d 2^j r_j^d)^{h-1}}{h!}
+ = \vol(A) \, 2^j \, \frac{(v_d C^d j)^{h-1}}{h!}.
+\]
+Take $h = h_j = \lceil K j \rceil$. Using $h! \ge (h/e)^h$, we obtain
+\[
+ \E[M_{j,h_j}]
+ \le \vol(A) \, 2^j \, \frac{1}{v_d C^d j} \left(\frac{e v_d C^d j}{h_j}\right)^{h_j}
+ \le \vol(A) \, 2^j \left(\frac{e v_d C^d}{K}\right)^{K j}
+\]
+for all large $j$. Choosing $K$ large enough that $(e v_d C^d / K)^K < 1/4$ renders $\sum_{j\ge 1} \E[M_{j,h_j}] < \infty$. By Markov's inequality and the Borel--Cantelli lemma, almost surely for all sufficiently large $j$ we have $M_{j,h_j} = 0$.
+
+Wait until $j_0$ is large enough that both the $r_j$-net event and $M_{j,h_j} = 0$ hold for every $j \ge j_0$. Then for every $j \ge j_0$, any backwards parent chain contains at most $h_j - 1 < K j$ vertices with arrival times in $[2^j, 2^{j+1})$, and each parent edge whose later endpoint (child) lies in $[2^j, 2^{j+1})$ has length at most $r_j$. Note that the final edge crossing from $[2^k, \infty)$ to $[0, 2^k]$ has its child in some block $[2^j, 2^{j+1})$ with $j \ge k$, so it is already counted among these edges. Therefore, for every $k \ge j_0$, the total Euclidean length of every backwards parent chain from any time $\ge 2^k$ down to its first site of time $\le 2^k$ is at most
+\[
+ \sum_{j = k}^{\infty} h_j r_j
+ \le C (K + 1) \sum_{j = k}^{\infty} j^{1 + 1/d} 2^{-j/d}
+ \le C_A \, k^{1 + 1/d} \, 2^{-k/d},
+\]
+which proves~\eqref{eq:disp}.
+\end{proof}
+
+We now record the multi-label extension of the annular shielding lemma from~\cite{BBCS23}.
+
+\begin{lemma}[Multi-label annular shielding]\label{lem:shield}
+Fix $d \ge 2$. There exists a constant $p_d \in (0, 1)$, depending only on $d$, such that for any finite cut $n \ge 0$, any point $x \in [0,1]^d$, and any radius $r > 0$ with $B(x, r) \subseteq [0,1]^d$ and $\overline{B}(x, r) \cap V_n = \emptyset$, there exists an event $\mathcal{E}(x, r; n)$ measurable with respect to the arrivals after cut $n$ inside the annulus $B(x, r) \setminus B(x, r/6)$ satisfying:
+\begin{enumerate}
+\item[(a)] conditional on the configuration $V_n$ at cut $n$, $\Pb(\mathcal{E}(x, r; n) \mid V_n) \ge p_d$;
+\item[(b)] on $\mathcal{E}(x, r; n)$, every arrival after cut $n$ inside $B(x, r/6)$ inherits the same label from $V_n$, and consequently $S_n \cap B(x, r/7) = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{E}(x, r; n)$ be the annular shielding event of~\cite[Lemma~2.1]{BBCS23} defined on the annulus $A^x_{r/6, r} = B(x, r) \setminus B(x, r/6)$ using the rain after cut $n$ (equivalently, after time $\tau_n$ in the Poissonized process). The time $\tau_n$ is a stopping time for the rain, so by the strong Markov property the rain after $\tau_n$ is again a Poisson process, independent of $V_n$; the event of~\cite[Lemma~2.1]{BBCS23} is built from time windows that start when the ball is empty, and its proof uses only that $\overline{B}(x, r)$ contains no site at the start, whatever the configuration outside. Since $\overline{B}(x, r)$ contains no sites of $V_n$, the event depends solely on the future rain in $A^x_{r/6, r}$, so its conditional probability given $V_n$ is bounded below by the deterministic constant $p_d > 0$ of~\cite[Lemma~2.1]{BBCS23}, independent of $|V_n|$ and the positions of $V_n$.
+
+To verify~(b) for an arbitrary finite set of labels $V_n$, let $i^* \in V_n$ be the label inherited by the first arrival after cut $n$ inside $B(x, r/6)$. Merge all labels in $V_n \setminus \{i^*\}$ into a single colour (say blue) and colour $i^*$ red. Because the deterministic geometric exclusion proof of~\cite[Lemma~2.1]{BBCS23} prevents any exterior label outside $B(x, r)$ from invading $B(x, r/6)$ after the first arrival inside $B(x, r/6)$ on the event $\mathcal{E}(x, r; n)$, every subsequent arrival in $B(x, r/6)$ must inherit the colour of $i^*$, hence must inherit the cut-$n$ label $i^*$ itself. Thus $B(x, r/6)$ contains no sites of any label $j \ne i^*$, which implies $C_j(n) \cap B(x, r/7) = \emptyset$ for all $j \ne i^*$ and therefore $S_n \cap B(x, r/7) = \emptyset$.
+\end{proof}
+
+We can now prove the deterministic local dimension of $S$ (Theorem~\ref{thm:main}(c)) and the uniform upper bound on $\dimH S_n$.
+
+\begin{proposition}[Deterministic local dimension of $S$]\label{prop:union}
+For every dimension $d \ge 2$, there exists a deterministic constant $D_d \in (d-1, d)$ depending only on $d$ such that for every finite deterministic set $\Xi_0 \subset [0,1]^d$ of distinct initial sites, almost surely:
+\begin{enumerate}
+\item[(a)] $\dimH(S \cap U) = D_d$ simultaneously for every nonempty open ball $U \subset [0,1]^d$;
+\item[(b)] $\dimH S_n \le d - \varepsilon$ for every $n \ge 0$ and every $0 < \varepsilon < \min(1, \alpha)$, where $\alpha = -\log(1 - p_d)/\log 8 > 0$, and hence $D_d \le d - \varepsilon < d$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We establish monotonicity, permutation invariance, restriction coupling, and the dimension bounds in four steps.
+
+\emph{Step 1: Monotonicity and Hewitt--Savage invariance.}
+Passing from cut $n$ to cut $n+1$ splits the single clan containing $X_{n+1}$ into the descendants of $X_{n+1}$ and the remaining descendants of its parent's cut-$n$ clan, while leaving all other clans unchanged. Since the closure of a finite union equals the union of the closures, every $C_i(n)$ is a finite union of clans at cut $n+1$, and hence $S_n \subseteq S_{n+1}$.
+
+Let $\sigma$ be any finite permutation of $\N$, fixing all indices $m > N$. Permuting the arrival sequence $(X_m)_{m\ge 1}$ by $\sigma$ leaves the unordered set of sites $V_n = \Xi_0 \cup \{X_1, \ldots, X_n\}$ unchanged for every $n \ge N$. Because every parent choice for $m > n$ depends only on the unordered set of earlier sites, all clans $C_i(n)$ and hence $S_n$ are identical for all $n \ge N$. Since $S_n$ is increasing in $n$, we have $S = \bigcup_{n \ge N} S_n$, so $S$ is invariant under every finite permutation of $(X_m)_{m\ge 1}$. For any fixed nonempty open set $U \subseteq [0,1]^d$, Lemma~\ref{lem:meas} and the Hewitt--Savage zero--one law~\cite{HS55} imply that $\dimH(S \cap U)$ is almost surely a deterministic constant (depending a priori on $\Xi_0$ and $U$).
+
+\emph{Step 2: Coupling with a restricted subcube and seed independence.}
+Let $A \subset \R^d$ be a closed cube and $V \subseteq A$ a closed subcube, with possibly different finite deterministic initial configurations $\Xi_0^A \subset A$ and $\Xi_0^V \subset V$. Couple the Poisson rain on $A$ with its restriction to $V$ (same unit intensity on $V \times (0,\infty)$). Let $H$ be any compact subset of the interior of $V$ disjoint from $\Xi_0^A \cup \Xi_0^V$, and let $\delta_H > 0$ be the minimum of $\dist(H, \partial V)$ and $\dist(H, \Xi_0^A \cup \Xi_0^V)$. Take the open neighbourhood $W = \{x \in V : \dist(x, H) < \delta_H / 2\}$. Inside $W$, both processes have the exact same rain sites and no initial sites.
+
+Applying Lemma~\ref{lem:disp} in both $A$ and $V$, choose a sufficiently large random dyadic cut $T = 2^k$ such that: (i) in both processes, every backwards parent chain starting from any arrival in $W$ at time $\ge T$ down to its first site of time $\le T$ has total edge length less than $\delta_H / 4$. Then every step along such a chain stays inside the $\frac{3}{4}\delta_H$-neighbourhood of $H$ (strictly inside $V$ and disjoint from $\Xi_0^A \cup \Xi_0^V$), and its chosen parent lies within distance $\delta_H / 4$. Let $N=\{x:\dist(x,H)<\delta_H\}$, which lies in the interior of $V$ and contains no seed; the two processes have the same sites in $N$, and every point outside $N$ is farther than $\delta_H/4$ from a chain vertex. Hence a chain vertex has the same nearest site in both processes, and inducting along the chain shows that every site arriving in $W$ after time $T$ chooses the exact same parent, and hence inherits the exact same time-$T$ ancestor, in both processes. Because sites present at time $T$ label themselves, the closures of the time-$T$ clans agree on $H$, and therefore $S^{(A)}_T \cap H = S^{(V)}_T \cap H$ for all sufficiently large dyadic $T$ (where $S_T$ denotes the interface union at time $T$). Since the interfaces increase with the cut and dyadic times are cofinal in $(0,\infty)$, we obtain
+\[
+ S^{(A)} \cap H = S^{(V)} \cap H \qquad \text{almost surely.}
+\]
+Exhausting $\operatorname{int}(V) \setminus (\Xi_0^A \cup \Xi_0^V)$ by countably many such compact sets $H$ shows that $S^{(A)}$ and $S^{(V)}$ agree on $\operatorname{int}(V)$ outside the finite set $\Xi_0^A \cup \Xi_0^V$.
+
+Taking $V = A = [0,1]^d$ shows that $\dimH(S \cap U)$ for any open $U \subset (0,1)^d$ does not depend on the finite initial set $\Xi_0$. For any open subcube $V \subset [0,1]^d$, scaling $V$ to $[0,1]^d$ by a similarity of ratio $\ell^{-1}$ and rescaling Poisson time by $\ell^d$ preserves the law of the process (up to shifting the finite initial set, which we just showed does not change the dimension), and Hausdorff dimension is invariant under similarities. Thus the deterministic constant $\dimH(S \cap \operatorname{int}(V))$ is the same number $D_d$ for every closed subcube $V \subseteq [0,1]^d$. Taking the countable collection of all rational subcubes $V \subset [0,1]^d$, every nonempty open ball $U \subset [0,1]^d$ contains a rational subcube and is contained in $[0,1]^d$. Since $\dimH(\partial [0,1]^d) = d - 1$ and the two-seed lower bound~\cite[Proposition~3.8]{BBCS23} gives $\dimH S \ge \dimH F_\infty > d - 1$ almost surely, the boundary contributes nothing to the dimension, so $\dimH(S \cap [0,1]^d) = \dimH(S \cap (0,1)^d) = D_d > d - 1$. Hence almost surely $\dimH(S \cap U) = D_d$ simultaneously for every nonempty open ball $U \subset [0,1]^d$.
+
+\emph{Step 3: Uniform upper bound.}
+Fix any cut $n \ge 0$ and condition on $V_n$. Fix $\delta > 0$ and define the compact set
+\[
+ K_\delta = \bigl\{x \in [0,1]^d : \dist(x, V_n \cup \partial [0,1]^d) \ge \delta\bigr\}.
+\]
+For any dyadic radius $r = 2^{-m}$ with $r < \delta / 16$, consider any centre $x \in [0,1]^d$ with $\dist(x, V_n \cup \partial [0,1]^d) > \delta / 2$. Form the concentric radii $R_k = 8^{-k} (\delta / 2)$ for $k = 0, 1, \ldots, K(r)$, where $K(r) = \lfloor \log_8(\delta / (14 r)) \rfloor$, so that $R_k / 7 \ge r$ for every $k \le K(r)$. Because $R_{k+1} = R_k / 8 < R_k / 6$, the annuli $B(x, R_k) \setminus B(x, R_k/6)$ are pairwise disjoint, all contained in $[0,1]^d \setminus V_n$. If $S_n \cap B(x, r) \ne \emptyset$, then by Lemma~\ref{lem:shield}(b) all $K(r) + 1$ shielding events $\mathcal{E}(x, R_k; n)$ ($0 \le k \le K(r)$) must fail. By independence of the Poisson rain in disjoint annuli and Lemma~\ref{lem:shield}(a),
+\[
+ \Pb\bigl(S_n \cap B(x, r) \ne \emptyset \mid V_n\bigr)
+ \le (1 - p_d)^{K(r)+1}
+ \le C_{d,\delta} \, r^\alpha,
+\]
+where $\alpha = -\log(1 - p_d)/\log 8 > 0$. Cover $K_\delta$ by $O(r^{-d})$ balls $B(x, r)$ with grid centres $x$ at distance $\ge \delta - r > \delta/2$ from $V_n \cup \partial [0,1]^d$. For any $0 < \varepsilon < \min(1, \alpha)$, the expected $(d-\varepsilon)$-dimensional covering cost of $S_n \cap K_\delta$ at scale $r = 2^{-m}$ is at most
+\[
+ O(r^{-d}) \cdot C_{d,\delta} \, r^\alpha \cdot (2r)^{d - \varepsilon}
+ = O_{d,\delta}\bigl(r^{\alpha - \varepsilon}\bigr) \longrightarrow 0 \qquad \text{as } m \to \infty.
+\]
+By Fatou's lemma, $\mathcal{H}^{d-\varepsilon}(S_n \cap K_\delta) = 0$ almost surely, so $\dimH(S_n \cap K_\delta) \le d - \varepsilon$ almost surely. Letting $\delta \downarrow 0$ along rationals and noting that $\dimH(V_n \cup \partial [0,1]^d) = d - 1 < d - \varepsilon$, countable stability yields $\dimH S_n \le d - \varepsilon$ almost surely for every $n \ge 0$, with $\varepsilon$ independent of $n$. Taking the countable union over $n \ge 0$ gives $D_d = \dimH S \le d - \varepsilon < d$.
+\end{proof}
+
+\section{Two-chain copying and the global zero--one law}\label{sec:copying}
+
+We now prove that any interface dimension achieved with positive probability by a finite-label reference process is achieved almost surely by the two-colour frontier $F_\infty$ from any finite initial binary configuration.
+
+\begin{lemma}[Extraction of a localized positive-probability event]\label{lem:extract}
+Consider a reference Poissonian colouring process in $[0,1]^d$ ($d \ge 2$) started from a finite deterministic set of distinct initial sites, with distinct labels assigned at some fixed finite arrival cut $n_0 \ge 0$. Suppose that for some threshold $t \ge d - 1$, the interface union $S_{n_0}$ of the cut-$n_0$ labels satisfies $\Pb(\dimH S_{n_0} > t) > 0$. Then there exist:
+\begin{itemize}
+\item a deterministic closed ball $K = \overline{B}(o, \rho_K) \subset (0,1)^d$, with concentric open ball $K' = B(o, \rho_K / 4)$, such that $o$ does not lie on any line passing through two deterministic initial sites;
+\item a deterministic dyadic time $T = 2^{k_1} > 0$, an integer $N_K \ge 2$, and distinct indices $i, j \in \{1, \ldots, N_K\}$;
+\end{itemize}
+such that with positive probability the following event $\mathcal{G}$ occurs in the reference process:
+\begin{enumerate}
+\item[(i)] $\tau_{n_0} < T$ and no site of $V_{n_0}$ lies in $K$;
+\item[(ii)] exactly $N_K$ sites arrive in $K$ during $(0, T]$ (all of which are rain sites), with ordered locations $X = (x_1, \ldots, x_{N_K}) \in K^{N_K}$;
+\item[(iii)] $x_i$ and $x_j$ inherit different cut-$n_0$ labels;
+\item[(iv)] no two sites present in $[0,1]^d$ at time $T$ lie on the same open ray starting at $o$;
+\item[(v)] the localized event $A(X, \Lambda)$ holds, where $\Lambda$ is the uncoloured Poisson rain on $K \times (T, \infty)$, and $A(X, \Lambda)$ is defined using only the restricted process on $K$ started from the configuration $X$ at time $T$ by requiring:
+  \begin{enumerate}
+  \item[(v.1)] every backwards parent chain in the restricted process starting from any arrival of $\Lambda$ in $B(o, \rho_K / 2)$ down to its first site in $X$ stays inside $B(o, 3\rho_K / 4)$ and has every edge of length strictly less than $\rho_K / 4$;
+  \item[(v.2)] in the restricted process, the closures $C_i^{\mathrm{loc}}$ and $C_j^{\mathrm{loc}}$ of the descendants of $x_i$ and $x_j$ satisfy $\dimH(C_i^{\mathrm{loc}} \cap C_j^{\mathrm{loc}} \cap K') > t$.
+  \end{enumerate}
+\end{enumerate}
+Moreover, whenever $A(X, \Lambda)$ holds for a configuration $X$ of sites in $K$ and future rain $\Lambda$ on $K \times (T,\infty)$, regardless of all sites and arrivals outside $K$, the full-cube time-$T$ clans of $x_i$ and $x_j$ agree with $C_i^{\mathrm{loc}}$ and $C_j^{\mathrm{loc}}$ on $K'$, so their intersection in $K'$ has Hausdorff dimension strictly greater than $t$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{C}$ be a countable dense subset of $(0,1)^d$ disjoint from the finitely many lines determined by pairs of initial sites in $\Xi_0$. For each $o \in \mathcal{C}$ and rational $\rho_K > 0$ with $K = \overline{B}(o, \rho_K) \subset (0,1)^d$, form the pair $(K, K')$ with $K' = B(o, \rho_K / 4)$. On every sample path, the open set $(0,1)^d \setminus V_{n_0}$ is covered by those core balls $K'$ whose enlarged ball $K$ is disjoint from $V_{n_0}$. Since $\dimH(\partial[0,1]^d \cup V_{n_0}) = d - 1 \le t$, countable stability of Hausdorff dimension implies that on $\{\dimH S_{n_0} > t\}$ there exists a deterministic pair $(K, K')$ in this countable family such that $V_{n_0} \cap K = \emptyset$ and $\dimH(S_{n_0} \cap K') > t$ with positive probability.
+
+Next, consider the restricted Poisson rain in $K$. By Lemma~\ref{lem:disp} applied to the closed ball $K$, almost surely for all sufficiently large dyadic times $T = 2^k$, every backwards chain in the restricted process starting from any arrival in $B(o, \rho_K / 2)$ after time $T$ down to its first site at time $\le T$ has total Euclidean edge length strictly less than $\rho_K / 4$, and in particular stays inside $B(o, 3\rho_K / 4)$ with every edge shorter than $\rho_K / 4$. Notice that if a point $y \in B(o, 3\rho_K / 4)$ has an internal parent at distance $< \rho_K / 4$, that parent is strictly closer to $y$ than every point outside $K$ (since $\dist(y, \R^d \setminus K) > \rho_K / 4$). By induction on the arrival times in $\Lambda$, condition~(v.1) guarantees that every arrival of $\Lambda$ in $B(o, \rho_K/2)$ has the exact same parent chain down to time $T$ in the full-cube process as in the restricted process on $K$, regardless of all sites and arrivals outside $K$. Since $K' = B(o, \rho_K/4)$ has its closure inside $B(o, \rho_K/2)$, the closures of the time-$T$ clans agree on $K'$ between the full and restricted processes.
+
+At any time $T > \tau_{n_0}$, every cut-$n_0$ clan is a finite union of time-$T$ clans. Hence, whenever $\dimH(S_{n_0} \cap K') > t$ and~(v.1) holds at time $T$, finite stability of Hausdorff dimension yields two sites $x_i, x_j$ present in $K$ at time $T$ with different cut-$n_0$ labels whose restricted clans satisfy $\dimH(C_i^{\mathrm{loc}} \cap C_j^{\mathrm{loc}} \cap K') > t$. Because there are only countably many choices of dyadic $T$, integer $N_K \ge 2$, and pair $1 \le i < j \le N_K$, there exists a deterministic choice $(T, N_K, i, j)$ for which~(i), (ii), (iii), and~(v) hold simultaneously with positive probability. Finally, property~(iv) holds almost surely because $o$ lies on no line through two deterministic seeds and all rain locations are independent with Lebesgue density. The measurability of $A(X, \Lambda)$ follows from Lemma~\ref{lem:meas} and the countable sequence of restricted parent links.
+\end{proof}
+
+We now show how to supply the two selected cut sites $x_i$ and $x_j$ with prescribed opposite colours without altering any local comparison along their ancestral chains inside $K$.
+
+\begin{lemma}[Gates and outward rays]\label{lem:gates}
+On the event $\mathcal{G}$ of Lemma~\ref{lem:extract}, trace the ancestral chains of $x_i$ and $x_j$ in the reference process backwards until each chain first hits a site outside $K$; let $a, b \notin K$ denote these two last exterior parents (the gates). Then:
+\begin{enumerate}
+\item[(a)] $a \ne b$, the retained portions of the two chains (each consisting of its gate followed by its vertices inside $K$ up to $x_i$ or $x_j$) are vertex-disjoint, and the unit outward directions
+\[
+ u_a = \frac{a - o}{|a - o|}, \qquad u_b = \frac{b - o}{|b - o|}
+\]
+are distinct, so $\kappa = |u_b - u_a|/2 > 0$.
+\item[(b)] For every $x \in K$ and every $s > 0$,
+\[
+ |a + s u_a - x| > |a - x| \qquad \text{and} \qquad |b + s u_b - x| > |b - x|.
+\]
+\item[(c)] List the vertices of the two retained chains (including $a$ and $b$) in their reference birth order, breaking any tie between initial seeds $a, b \in \Xi_0$ arbitrarily, and append all remaining inside sites of $X$ after both chains. Suppose that finitely many red points are placed along the open outward ray $\{a + s u_a : s > 0\}$ just before the birth of $a$ in this list, and possibly, at any earlier time, on a connector staying farther from $K$ than the maximum parent distance along the two chains; and similarly finitely many blue points are placed along $\{b + s u_b : s > 0\}$ just before the birth of $b$, and possibly earlier on such a connector. If $a$ receives red and $b$ receives blue, then every vertex of the retained $i$-chain receives red and every vertex of the retained $j$-chain receives blue.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $V_{n_0} \cap K = \emptyset$, both chains must exit $K$ before reaching $V_{n_0}$, so the gates $a, b \notin K$ exist. Because $x_i$ and $x_j$ inherit different cut-$n_0$ labels, their entire ancestral chains back to $V_{n_0}$ are disjoint; in particular $a \ne b$ and the retained chains are disjoint. By property~(iv) of Lemma~\ref{lem:extract}, $a$ and $b$ do not lie on the same ray from $o$, so $u_a \ne u_b$ and $\kappa = |u_b - u_a|/2 > 0$.
+
+For~(b), fix $x \in K = \overline{B}(o, \rho_K)$ and $s > 0$. Since $|a - o| > \rho_K$ and $|x - o| \le \rho_K$, we have
+\[
+ (a - x) \cdot u_a = |a - o| - (x - o) \cdot u_a \ge |a - o| - \rho_K > 0,
+\]
+and therefore
+\[
+ |a + s u_a - x|^2 - |a - x|^2 = 2 s (a - x) \cdot u_a + s^2 > 0.
+\]
+The same inequality holds for $b$ and $u_b$.
+
+For~(c), we induct along the retained birth order. Every inside vertex $v$ of the retained $i$-chain has its reference parent $p(v)$ strictly earlier in the $i$-chain (hence already present and coloured red by induction), and $p(v)$ is strictly closer to $v$ than every earlier vertex of the $j$-chain (as well as $b$ if $b$ arrived earlier), because all earlier vertices of the $j$-chain were already present in the reference run when $v$ arrived. By~(b), every extra blue point placed along $\{b + s u_b : s > 0\}$ (if $b$ preceded $v$) is strictly farther from $v \in K$ than $b$ is, hence strictly farther from $v$ than $p(v)$ is; every connector point is likewise strictly farther from $v$ than $p(v)$ is. The non-chain sites of $X$ are planted only after both retained chains are complete, so they cannot affect the colours of the chains. Thus $v$ must copy a red site (either $p(v)$ or a red ray point), so $v$ is coloured red. The argument for the $j$-chain is symmetric.
+\end{proof}
+
+We now prove the uniform conditional lower bound from an arbitrary finite receiving history. We state the separation hypothesis in a slightly relaxed form ($0.9 r$ and $0.39 r$) so that the exact same proposition applies both globally (to a closest opposite pair, where $1.0 r$ and $0.5 r$ hold) and locally in Section~\ref{sec:local}.
+
+\begin{proposition}[Uniform conditional probability of copying]\label{prop:copy}
+Let $t \ge d - 1$ be a threshold for which the hypothesis of Lemma~\ref{lem:extract} holds for some reference process in $[0,1]^d$. Then there exists a constant $p_t > 0$, depending only on $d$ and the chosen reference event, with the following property. Consider any finite receiving configuration $H_{\mathrm{rec}} \subset [0,1]^d$ of coloured sites containing a red site $R$ and a blue site $B$ at distance $r = |B - R| > 0$ such that:
+\begin{enumerate}
+\item[(H1)] every blue site in $H_{\mathrm{rec}}$ lies at distance at least $0.9 r$ from $R$, and every red site in $H_{\mathrm{rec}}$ lies at distance at least $0.9 r$ from $B$;
+\item[(H2)] setting $m = (R + B)/2$, the open ball $B(m, 0.39 r)$ contains no site of $H_{\mathrm{rec}}$.
+\end{enumerate}
+Then, conditional on starting from $H_{\mathrm{rec}}$, the probability that the limiting two-colour frontier $F_\infty$ satisfies
+\[
+ \dimH\bigl(F_\infty \cap B(m, 0.3 r) \cap [0,1]^d\bigr) > t
+\]
+is at least $p_t$. In particular, for any finite receiving history $H_{\mathrm{rec}}$ containing both colours, choosing $(R, B)$ to be a closest opposite-colour pair gives $\Pb(\dimH F_\infty > t \mid H_{\mathrm{rec}}) \ge p_t$.
+\end{proposition}
+
+\begin{proof}
+Note first that if $(R, B)$ is a closest opposite-colour pair in $H_{\mathrm{rec}}$ at distance $r = |B - R|$, then~(H1) holds with constant $1 > 0.9$, and $B(m, 0.5 r)$ is empty of sites of $H_{\mathrm{rec}}$ (any site in $B(m, 0.5 r)$ would lie at distance $< r$ from both $R$ and $B$), so~(H2) holds with $0.5 > 0.39$.
+
+\emph{Step 1: Positive-measure product template.}
+Let $K = \overline{B}(o, \rho_K)$, $K' = B(o, \rho_K/4)$, $T$, $N_K$, $i$, $j$, and $\mathcal{G}$ be given by Lemma~\ref{lem:extract}. On $\mathcal{G}$, there are only finitely many possible patterns for the vertex indices and birth order of the two retained chains inside $K$ (including whether $a$ or $b$ is an initial seed or a rain site, and their order relative to the retained inside vertices). Fix one such pattern on a positive-probability subevent $\mathcal{G}_1 \subseteq \mathcal{G}$.
+
+Conditional on the event that exactly $N_K$ rain sites arrive in $K$ during $(0, T]$ (with no initial sites in $K$), the ordered $N_K$-tuple of interior positions $X = (x_1, \ldots, x_{N_K}) \in K^{N_K}$ has a constant density with respect to $N_K$-fold product Lebesgue measure on $K^{N_K}$, and the future rain $\Lambda$ on $K \times (T, \infty)$ is an independent unit-intensity Poisson point process. Restricting to $\mathcal{G}_1$ preserves absolute continuity of the joint distribution of $(X, \Lambda)$ with respect to $\mathrm{Leb}_{K}^{\otimes N_K} \otimes \mathrm{Pois}_{K}$.
+
+For every realization in $\mathcal{G}_1$, the finite set of strict nearest-parent inequalities along the two retained chains (Lemma~\ref{lem:gates}(c)) and the non-collinearity condition $u_a \ne u_b$ with $a, b \notin K$ are open conditions in the finite coordinate tuple $(a, b, X)$. Consequently, we may cover $\mathcal{G}_1$ by countably many templates, each specified by:
+\begin{itemize}
+\item rational approximations $\tilde{a}, \tilde{b} \in \Q^d \setminus K$ of the gates $a, b$ with $\tilde{u}_a \ne \tilde{u}_b$ and small open balls $W_a = B(\tilde{a}, \varepsilon_0)$, $W_b = B(\tilde{b}, \varepsilon_0)$ disjoint from $K$, with $\varepsilon_0 \le \frac14\min\{|\tilde a - o| - \rho_K,\ \kappa|\tilde a - o|,\ |\tilde b - o| - \rho_K,\ \kappa|\tilde b - o|\}$, so that a gate planted in $\Phi(W_a)$ (resp.\ $\Phi(W_b)$) copies the end of its own route;
+\item a rational product box $Q = Q_1 \times \cdots \times Q_{N_K} \subset \operatorname{int}(K)^{N_K}$ of open cubes with rational corners;
+\end{itemize}
+such that for every $(a', b', x_1', \ldots, x_{N_K}') \in W_a \times W_b \times Q$, all finitely many strict distance inequalities along the two retained chains (every nearest-parent comparison of the retained chain vertices, including the comparisons with the gates $a'$ and $b'$) and the strict ray inequalities of Lemma~\ref{lem:gates}(b) hold uniformly with a fixed positive margin (in template units). Because $\Pb(\mathcal{G}_1) > 0$, at least one such template $(W_a, W_b, Q)$ satisfies $\Pb(\mathcal{G}_1 \cap \{(a,b,X) \in W_a \times W_b \times Q\}) > 0$. By absolute continuity, the event $A(X, \Lambda)$ has strictly positive $(\mathrm{Leb}_K^{\otimes N_K} \otimes \mathrm{Pois}_K)$-measure on $Q \times \Omega_\Lambda$:
+\begin{equation}\label{eq:pos_measure}
+ \mu_Q := \frac{1}{\vol(Q)} \int_Q \Pb_\Lambda\bigl(A(X, \Lambda)\bigr)\, dX > 0.
+\end{equation}
+We fix this template $(W_a, W_b, Q)$ once and for all. Denote by $D_{\max}$ the supremum over $W_a \times W_b \times Q$ of all parent distances along the two retained chains, and put $\tilde{u}_a = (\tilde{a} - o)/|\tilde{a} - o|$, $\tilde{u}_b = (\tilde{b} - o)/|\tilde{b} - o|$, and $\kappa = |\tilde{u}_b - \tilde{u}_a|/2 > 0$.
+
+\emph{Step 2: Supply sites, homothety, and geometric embedding.}
+Now let $H_{\mathrm{rec}}$ be any finite receiving configuration with $R, B \in [0,1]^d$ at distance $r = |B - R| \in (0, \sqrt{d}]$ satisfying~(H1)--(H2). Write $m = (R + B)/2$, $e = (B - R)/r$, and $c = (1/2, \ldots, 1/2)$ for the centre of $[0,1]^d$. Define the inward homothety
+\[
+ H(x) = (1 - \lambda r) x + \lambda r c, \qquad \lambda = \frac{1}{100 d}.
+\]
+Because $r \le \sqrt{d}$, we have $\lambda r \le \frac{1}{100 \sqrt{d}} < 0.008 < 1$. For every $x \in [0,1]^d$,
+\[
+ |H(x) - x| = \lambda r |c - x| \le \lambda r \frac{\sqrt{d}}{2} = \frac{r}{200 \sqrt{d}} < 0.004 r,
+\]
+and every coordinate of $H(x)$ lies in $[\frac{1}{2}\lambda r, 1 - \frac{1}{2}\lambda r]$, so $\dist(H(x), \partial [0,1]^d) \ge \frac{1}{2}\lambda r = \frac{r}{200 d}$.
+
+Set $s_R^{\mathrm{raw}} = m - \frac{1}{5} r e = \frac{7}{10} R + \frac{3}{10} B \in [0,1]^d$ and $s_B^{\mathrm{raw}} = m + \frac{1}{5} r e = \frac{3}{10} R + \frac{7}{10} B \in [0,1]^d$, and define the supply targets and shifted centre
+\[
+ s_R = H(s_R^{\mathrm{raw}}), \qquad s_B = H(s_B^{\mathrm{raw}}), \qquad m' = H(m).
+\]
+Using $|H(x) - x| < 0.004 r$ and~(H1), we verify the supply margins:
+\begin{itemize}
+\item $|s_R - R| \le 0.3 r + 0.004 r < 0.31 r$, while every blue site $b_{\mathrm{old}} \in H_{\mathrm{rec}}$ satisfies $|s_R - b_{\mathrm{old}}| \ge 0.9 r - 0.304 r > 0.59 r$;
+\item $|s_B - B| \le 0.3 r + 0.004 r < 0.31 r$, every red site $r_{\mathrm{old}} \in H_{\mathrm{rec}}$ satisfies $|s_B - r_{\mathrm{old}}| > 0.59 r$, and $|s_B - s_R| = (1 - \lambda r) \cdot 0.4 r > 0.396 r > 0.38 r$.
+\end{itemize}
+(When $(R, B)$ is a closest opposite pair, $0.59 r$ improves to $0.69 r$.) Thus, placing a site near $s_R$ first and then a site near $s_B$ guarantees that the first copies $R$ (red) and the second copies $B$ (blue), each with a strict margin exceeding $0.07 r$. We therefore plant these two supply sites first and consecutively, before any waypoint, gate or inside site. (The order matters: a supply site planted after the whole route of the other colour lies within about $0.2r$ of that route and about $0.3r$ from its own colour.)
+
+Next, choose an orthogonal transformation $O \in \mathrm{O}(d)$ such that $O\bigl((\tilde{u}_b - \tilde{u}_a)/|\tilde{u}_b - \tilde{u}_a|\bigr) = e$, and set $v_a = O \tilde{u}_a$, $v_b = O \tilde{u}_b$. Since $|\tilde{u}_a| = |\tilde{u}_b| = 1$,
+\[
+ v_a \cdot e = -\kappa < 0 < +\kappa = v_b \cdot e.
+\]
+Choose $M > 0$, depending only on the fixed template, so large that
+\[
+ M > \max(|\tilde{a} - o|, |\tilde{b} - o|) + 1
+ \qquad \text{and} \qquad
+ M \kappa > \rho_K + D_{\max} + 1.
+\]
+Then choose a similarity scale $h > 0$, depending only on the fixed template and $d$, so small that
+\[
+ h M < \frac{\lambda}{8} = \frac{1}{800 d}.
+\]
+Define the similarity map $\Phi(y) = m' + h r O(y - o)$ from template coordinates into $\R^d$, and put $K_{\mathrm{copy}} = \Phi(K)$, $K'_{\mathrm{copy}} = \Phi(K')$, $a_{\mathrm{copy}} = \Phi(\tilde{a})$, $b_{\mathrm{copy}} = \Phi(\tilde{b})$, and the outer ray points
+\[
+ P_a = m' + h r M v_a, \qquad P_b = m' + h r M v_b.
+\]
+Every point in $K_{\mathrm{copy}}$, the two gates, and the ray segments $[a_{\mathrm{copy}}, P_a]$ and $[b_{\mathrm{copy}}, P_b]$ lies within distance $h r M < \frac{\lambda r}{8}$ of $m'$, hence at distance at least $\frac{3\lambda r}{8}$ from $\partial [0,1]^d$ and within $0.005 r$ of $m$. Connect $s_R$ to $P_a$ by the straight segment $[s_R, P_a]$, and $s_B$ to $P_b$ by $[s_B, P_b]$. Since $s_R, s_B$ have distance $\ge \frac{\lambda r}{2}$ from $\partial [0,1]^d$ and $|s_R - m|, |s_B - m| < 0.21 r$, convexity of $[0,1]^d$ and of $B(m, 0.3 r)$ implies that both connectors, both ray segments, and $K_{\mathrm{copy}}$ lie in $[0,1]^d \cap B(m, 0.3 r)$ with boundary clearance at least $\frac{\lambda r}{4}$.
+
+Moreover, let us check the four clearances needed to discretize the two routes:
+\begin{enumerate}
+\item \emph{Separation from $H_{\mathrm{rec}}$:} by~(H2), $B(m, 0.39 r) \cap H_{\mathrm{rec}} = \emptyset$, so all points on both routes and in $K_{\mathrm{copy}}$ have distance at least $0.09 r$ from $H_{\mathrm{rec}}$ (at least $0.2 r$ in the global case).
+\item \emph{Axial separation between the two routes:} notice that $(s_R - m') \cdot e = -\frac{1}{5}(1 - \lambda r) r < -h r M \kappa = (P_a - m')\cdot e$, and every point $w$ on $[a_{\mathrm{copy}}, P_a]$ satisfies $(w - m')\cdot e \le -h r |\tilde{a} - o| \kappa$. Symmetrically, every point $w$ on the entire $b$-route $[s_B, P_b] \cup [P_b, b_{\mathrm{copy}}]$ satisfies $(w - m')\cdot e \ge +h r |\tilde{b} - o| \kappa$. Thus the two routes lie in opposite open halfspaces separated by a slab of width at least $h r (|\tilde{a} - o| + |\tilde{b} - o|) \kappa > 2 h r \rho_K \kappa$.
+\item \emph{Clearance of connectors from $K_{\mathrm{copy}}$:} every point $w$ on $[s_R, P_a] \cup [s_B, P_b]$ has $|(w - m')\cdot e| \ge h r M \kappa$, whereas every $x \in K_{\mathrm{copy}}$ has $|(x - m')\cdot e| \le h r \rho_K$. Thus $|w - x| \ge h r (M \kappa - \rho_K) > h r (D_{\max} + 1)$, which exceeds every scaled retained parent distance $h r D_{\max}$ by a strict margin $h r$.
+\item \emph{Clearance of radial segments from $K_{\mathrm{copy}}$:} every point on $[a_{\mathrm{copy}}, P_a]$ has distance at least $h r (|\tilde{a} - o| - \rho_K) > 0$ from $K_{\mathrm{copy}}$, and similarly for $[b_{\mathrm{copy}}, P_b]$.
+\end{enumerate}
+Every clearance above is bounded below by $c_0 r$ for a constant $c_0 > 0$ depending only on $d$ and the fixed template, and we also take $c_0 \le h\varepsilon_0$, and the total length of each route is bounded above by $C_0 r$ (since $|s_R - m'| = \frac{1}{5}(1 - \lambda r) r$ lies in a fixed compact multiple of $r$). Subdividing each route into a fixed finite number of steps of length less than $c_0 r / 10$, we obtain a fixed finite sequence of waypoint balls of radius $\eta_0 r$ (with $\eta_0 > 0$ depending only on $d$ and the template) such that:
+\begin{itemize}
+\item every waypoint ball lies inside $[0,1]^d \cap B(m, 0.3 r)$;
+\item after the two supply sites, placing the remaining $a$-route waypoints (after $s_R$, through $P_a$, ending at $\Phi(\tilde a)$) just before $a_{\mathrm{copy}}$ and the remaining $b$-route waypoints (after $s_B$, through $P_b$, ending at $\Phi(\tilde b)$) just before $b_{\mathrm{copy}}$ in the retained birth order ensures that each waypoint copies its immediate predecessor on its own route (the first waypoint after $s_R$ lies within $c_0 r/10$ of the red supply site, while the blue supply site, the $b$-route beyond the separating slab and the old blue sites are all at distance at least $c_0 r$; each later step is the same comparison), $a_{\mathrm{copy}}$ copies red, $b_{\mathrm{copy}}$ copies blue, and every retained inside vertex in the corresponding scaled box $\Phi(Q_\ell)$ inherits the colour prescribed by Lemma~\ref{lem:gates}(c) (shrinking $\eta_0$ if needed so that the strict ray and chain inequalities survive small perturbations of the waypoints).
+\end{itemize}
+
+\emph{Step 3: Time slots and uniform probability bound.}
+Let $L$ be the total fixed number of prescribed sites, inserted in the order of Step~2 with the two supply sites first: the two supply sites, the finitely many waypoints along both routes, the two gates, the retained inside chain vertices, and the remaining inside sites of $X$ (placed last, in any fixed order). Define the guard region $G = B(m, 3 r) \cap [0,1]^d$. Every prescribed target region $B_\ell$ ($\ell = 1, \ldots, L$), where for each of the $N_K$ inside sites $B_\ell$ is the scaled cube $\Phi(Q_{\pi(\ell)})$ corresponding to the permuted insertion order $\pi$, lies in $B(m, 0.3 r) \cap [0,1]^d \subset G$ and satisfies $\vol(B_\ell) \ge c_1 r^d$ for a template-dependent constant $c_1 > 0$, while $\vol(G) \le v_d (3 r)^d = C_1 r^d$.
+
+Partition the time interval $(0, L r^{-d}]$ after the receiving history into $L$ consecutive slots $I_\ell = ((\ell - 1) r^{-d}, \ell r^{-d}]$ of length $r^{-d}$. Require that during slot $I_\ell$, the Poisson rain has exactly one arrival in $B_\ell$ and no other arrivals in $G$. By independence of the Poisson point process across disjoint time intervals, the probability of this event $\mathcal{S}$ is
+\[
+ \Pb(\mathcal{S} \mid H_{\mathrm{rec}})
+ = \prod_{\ell = 1}^{L} \bigl(r^{-d} \vol(B_\ell)\bigr) \exp\bigl(-r^{-d} \vol(G)\bigr)
+ \ge \bigl(c_1 e^{-C_1}\bigr)^L > 0,
+\]
+uniformly over all receiving histories satisfying~(H1)--(H2).
+
+Note that any arrival outside $G$ during $(0, L r^{-d}]$ lies at distance at least $3 r - 0.3 r = 2.7 r$ from every planted site in $B(m, 0.3 r)$, whereas every intended parent of a supply site, waypoint, gate, or retained inside chain vertex lies at distance at most $0.31 r < 2.7 r$. Hence arrivals outside $G$ cannot alter any prescribed colour decision during $(0, L r^{-d}]$. Conditional on $\mathcal{S}$, the $N_K$ inside sites (reindexed back to the reference order) mapped by $\Phi^{-1}$ are independent and uniformly distributed on $Q = Q_1 \times \cdots \times Q_{N_K}$, with the $i$-th site red and the $j$-th site blue.
+
+After time $T_{\mathrm{slot}} = L r^{-d}$, the future Poisson rain $\Lambda_{\mathrm{rec}}$ inside $K_{\mathrm{copy}} \times (T_{\mathrm{slot}}, \infty)$ is independent of the past. Rescaling space by $\Phi^{-1}$ (factor $(hr)^{-1}$) and elapsed time $t - T_{\mathrm{slot}}$ by $(hr)^d$ transforms $\Lambda_{\mathrm{rec}}$ into a unit-intensity Poisson point process $\Lambda$ on $K \times (0, \infty)$, independent of the rescaled interior configuration $X_{\mathrm{copy}} \in Q$. Because $A(X, \Lambda)$ depends only on the unordered positions of the $N_K$ cut sites (indexed by $i$ and $j$) and the independent future rain $\Lambda$ inside $K$, and because $A(X_{\mathrm{copy}}, \Lambda)$ protects the time-$T_{\mathrm{slot}}$ clans of the $i$-th and $j$-th inside sites on $K'_{\mathrm{copy}}$ against all exterior sites (including $H_{\mathrm{rec}}$, all route points, and all exterior arrivals), on $\mathcal{S} \cap A(X_{\mathrm{copy}}, \Lambda)$ the red and blue closures satisfy
+\[
+ \dimH\bigl(F_\infty \cap K'_{\mathrm{copy}}\bigr) > t.
+\]
+Since $K'_{\mathrm{copy}} \subset B(m, 0.3 r) \cap [0,1]^d$, equation~\eqref{eq:pos_measure} yields
+\[
+ \Pb\bigl(\dimH(F_\infty \cap B(m, 0.3 r) \cap [0,1]^d) > t \mid H_{\mathrm{rec}}\bigr)
+ \ge \bigl(c_1 e^{-C_1}\bigr)^L \mu_Q =: p_t > 0,
+\]
+independent of $H_{\mathrm{rec}}$ and $r$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Fix any finite deterministic initial configuration $\Xi_0 \subset [0,1]^d$ containing both colours. By Proposition~\ref{prop:union}, $\dimH S = D_d \in (d-1, d)$ almost surely, and since $F_\infty \subseteq S$ we have $\dimH F_\infty \le D_d$ almost surely.
+
+For the reverse inequality, fix any rational $t \in [d - 1, D_d)$. Because $S = \bigcup_{n\ge 0} S_n$ and $\dimH S = D_d > t$ almost surely, countable stability of Hausdorff dimension gives a deterministic cut $n_0 \ge 0$ such that $\Pb(\dimH S_{n_0} > t) > 0$ in a reference process (for example, started from two distinct seeds). Applying Proposition~\ref{prop:copy} yields a constant $p_t > 0$ such that for the process started from $\Xi_0$, at every arrival cut $n \ge 0$,
+\[
+ \Pb\bigl(\dimH F_\infty > t \mid \mathcal{F}_n\bigr) \ge p_t \qquad \text{almost surely,}
+\]
+where $\mathcal{F}_n = \sigma(X_1, \ldots, X_n)$. By Lemma~\ref{lem:meas}, the event $E_t = \{\dimH F_\infty > t\}$ belongs to $\mathcal{F}_\infty = \sigma(X_1, X_2, \ldots)$. L\'evy's upward martingale convergence theorem~\cite{Dur19} implies that $\Pb(E_t \mid \mathcal{F}_n) \to \1_{E_t}$ almost surely as $n \to \infty$. Since the left-hand side is bounded below by $p_t > 0$ for every $n$, we conclude that $\1_{E_t} = 1$ almost surely, i.e.\ $\Pb(\dimH F_\infty > t) = 1$. Intersecting over all rational $t \in [d - 1, D_d)$ yields $\dimH F_\infty \ge D_d$ almost surely, and hence $\dimH F_\infty = D_d$ almost surely.
+\end{proof}
+
+\section{Local frontier dimension, random recolouring, and cut bottlenecks}\label{sec:local}
+
+To upgrade Theorem~\ref{thm:main}(a) to every relatively open subset $U \subseteq [0,1]^d$ that meets $F_\infty$, we produce a pair $(R, B)$ inside $U$ satisfying hypotheses~(H1)--(H2) of Proposition~\ref{prop:copy} via a contracting pair-improvement procedure.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(b)]
+Let $\mathcal{B}$ be a countable basis of relatively open sets of $[0,1]^d$ (for instance, intersections $B(q, \rho) \cap [0,1]^d$ with $q \in \Q^d$ and $\rho \in \Q_{>0}$). Fix $U \in \mathcal{B}$ and a rational $t \in [d - 1, D_d)$. Write $U^c = [0,1]^d \setminus U$.
+
+For each integer cut $n \ge 0$, let $G_n(U)$ be the $\mathcal{F}_n$-measurable event that $V_n$ contains a red site $R_0$ and a blue site $B_0$ with separation $r_0 = |B_0 - R_0| > 0$ such that
+\[
+ \min\bigl(\dist(R_0, U^c), \, \dist(B_0, U^c)\bigr) > 25 r_0
+\]
+(interpreted as automatically satisfied when $U^c = \emptyset$). Note that $G_n(U) \subseteq G_{n+1}(U)$ because $V_n \subseteq V_{n+1}$.
+
+We claim that on $G_n(U)$, the finite set $V_n$ contains a red site $R$ and a blue site $B$ at distance $r = |B - R| \le r_0$ satisfying~(H1)--(H2) of Proposition~\ref{prop:copy} together with $B(m, 3 r) \cap [0,1]^d \subseteq U$, where $m = (R + B)/2$. To construct $(R, B)$, start with $(R^{(0)}, B^{(0)}) = (R_0, B_0)$ and $r_0 = |B^{(0)} - R^{(0)}|$. Given $(R^{(k)}, B^{(k)})$ of opposite colours at distance $r_k = |B^{(k)} - R^{(k)}|$, if there exists a blue site $b \in V_n$ with $|b - R^{(k)}| < 0.9 r_k$, replace $B^{(k)}$ by $b$ (keeping $R^{(k+1)} = R^{(k)}$); otherwise, if there exists a red site $a \in V_n$ with $|a - B^{(k)}| < 0.9 r_k$, replace $R^{(k)}$ by $a$ (keeping $B^{(k+1)} = B^{(k)}$). Repeat until neither replacement is possible. Because $V_n$ is finite and $r_{k+1} < 0.9 r_k$ at every step, the procedure terminates at a pair $(R, B) = (R^{(K)}, B^{(K)})$ with distance $r = r_K \le r_0$.
+
+At step $k$, the retained endpoint does not move and the replaced endpoint moves by at most $r_k + 0.9 r_k = 1.9 r_k$. Since $r_k \le 0.9^k r_0$, both terminal endpoints satisfy
+\[
+ |R - R_0| \le \sum_{k=0}^{K-1} 1.9 \cdot 0.9^k r_0 < 19 r_0,
+ \qquad
+ |B - B_0| < 19 r_0.
+\]
+Hence $|B - R_0| \le |B - B_0| + |B_0 - R_0| < 20 r_0$, so the terminal midpoint $m = (R + B)/2$ satisfies
+\[
+ |m - R_0| \le \frac{1}{2}|R - R_0| + \frac{1}{2}|B - R_0| < 19.5 r_0.
+\]
+For every $w \in B(m, 3 r)$, since $r \le r_0$, we have $|w - R_0| < 19.5 r_0 + 3 r_0 = 22.5 r_0 < 25 r_0 < \dist(R_0, U^c)$, so $B(m, 3 r) \cap [0,1]^d \subseteq U$. By terminality of $(R, B)$, every blue site in $V_n$ lies at distance $\ge 0.9 r$ from $R$, and every red site in $V_n$ lies at distance $\ge 0.9 r$ from $B$, verifying~(H1). If any site $z \in V_n$ belonged to $B(m, 0.39 r)$, then $|z - R| < 0.39 r + 0.5 r = 0.89 r < 0.9 r$ and likewise $|z - B| < 0.89 r < 0.9 r$, contradicting~(H1) regardless of the colour of $z$. Thus~(H2) holds as well.
+
+Applying Proposition~\ref{prop:copy} to the terminal pair $(R, B)$ gives, on the event $G_n(U)$,
+\[
+ \Pb\bigl(\dimH(F_\infty \cap U) > t \mid \mathcal{F}_n\bigr)
+ \ge \Pb\bigl(\dimH(F_\infty \cap B(m, 0.3 r) \cap [0,1]^d) > t \mid \mathcal{F}_n\bigr)
+ \ge p_t > 0.
+\]
+Let $E_t(U) = \{\dimH(F_\infty \cap U) > t\}$ and $G(U) = \bigcup_{n \ge 0} G_n(U)$. On the event $F_\infty \cap U \ne \emptyset$, pick $x \in F_\infty \cap U$; since $U$ is relatively open in $[0,1]^d$, $\delta_x = \dist(x, U^c) > 0$ (or $\infty$ if $U^c = \emptyset$). Because $x \in \overline{R}_\infty \cap \overline{B}_\infty$, there exist a red site $R_0 \in R_\infty$ and a blue site $B_0 \in B_\infty$ inside $B(x, \delta_x / 52)$. Then $r_0 = |B_0 - R_0| < \delta_x / 26$, while $\dist(R_0, U^c)$ and $\dist(B_0, U^c)$ both exceed $\delta_x - \delta_x / 52 = \frac{51}{52}\delta_x > 25 r_0$. Both $R_0$ and $B_0$ appear by some finite cut $n$, so $\{F_\infty \cap U \ne \emptyset\} \subseteq G(U)$.
+
+Because $G_n(U)$ is increasing, on $G(U)$ we have $\liminf_{n\to\infty} \Pb(E_t(U) \mid \mathcal{F}_n) \ge p_t > 0$. By Lemma~\ref{lem:meas} and L\'evy's upward martingale convergence theorem, $\Pb(E_t(U) \mid \mathcal{F}_n) \to \1_{E_t(U)}$ almost surely, so $\1_{E_t(U)} = 1$ almost surely on $G(U)$, and hence on $\{F_\infty \cap U \ne \emptyset\}$. Taking the countable intersection over all $U \in \mathcal{B}$ and all rational $t \in [d - 1, D_d)$, and combining with the global upper bound $\dimH F_\infty \le D_d$, we conclude that almost surely $\dimH(F_\infty \cap W) = D_d$ simultaneously for every relatively open $W \subseteq [0,1]^d$ meeting $F_\infty$ (since any such $W$ contains a basis set $U \in \mathcal{B}$ meeting $F_\infty$).
+\end{proof}
+
+We now prove Theorem~\ref{thm:recolour}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:recolour}]
+\emph{Part~(a).} Fix a nonempty rational open ball $U \subset [0,1]^d$ and condition on the entire genealogy (all arrival positions $(X_m)_{m\ge 1}$). By Proposition~\ref{prop:union}(a), almost surely $\dimH(S \cap U) = D_d$. Since $S_n \subseteq S_{n+1}$ and $S = \bigcup_{n\ge 1} S_n$, countable stability implies that $d_n(U) := \dimH(S_n \cap U) \uparrow D_d$ as $n \to \infty$.
+
+For each cut $n \ge 1$ with $S_n \cap U \ne \emptyset$ (which holds for all sufficiently large $n$), finite stability of Hausdorff dimension yields a pair of distinct sites $\{i_n, j_n\} \subset V_n$ such that $\dimH(C_{i_n}(n) \cap C_{j_n}(n) \cap U) = d_n(U)$ (breaking ties deterministically by site index). Under the independent fair red/blue coin flips at cut $n$, the pair $\{i_n, j_n\}$ receives opposite colours with probability $1/2$, independently across $n$. When $\{i_n, j_n\}$ receives opposite colours, $C_{i_n}(n) \cap C_{j_n}(n) \cap U \subseteq F_n' \cap U$, so $\dimH(F_n' \cap U) \ge d_n(U)$. By the second Borel--Cantelli lemma applied conditionally on the genealogy, this happens for infinitely many $n$ almost surely, giving $\limsup_{n\to\infty} \dimH(F_n' \cap U) \ge \lim_{n\to\infty} d_n(U) = D_d$. The reverse inequality holds because $F_n' \subseteq S_n \subseteq S$ for every $n$. Intersecting over all rational open balls $U \subset [0,1]^d$ proves the simultaneous statement for every nonempty open ball.
+
+\emph{Part~(b).} Fix a cut $n \ge 0$. Any nonconstant binary colouring of $V_n$ partitions $V_n$ into two nonempty complementary sets $A$ and $V_n \setminus A$, and its frontier is $\bigcup_{i \in A,\, j \notin A} (C_i(n) \cap C_j(n))$. By finite stability of Hausdorff dimension, its dimension is $\max_{i \in A,\, j \notin A} w_{ij}(n)$. Taking the minimum over all nontrivial subsets $\emptyset \ne A \subsetneq V_n$ gives the first identity:
+\[
+ L_n = \min_{\emptyset \ne A \subsetneq V_n} \max_{i \in A,\, j \notin A} w_{ij}(n).
+\]
+For the second identity, let $t \in \R$ be any threshold, and let $H_t$ be the graph on $V_n$ whose edges are the pairs $\{i, j\}$ with $w_{ij}(n) \ge t$. Then $L_n \ge t$ holds if and only if every nontrivial cut $(A, V_n \setminus A)$ crosses at least one edge of $H_t$, which is equivalent to $H_t$ being connected, which in turn is equivalent to $H_t$ containing a spanning tree $T$ of $V_n$ (so $\min_{ij \in T} w_{ij}(n) \ge t$). Since this equivalence holds for every $t \in \R$ (including when edge weights repeat),
+\[
+ L_n = \max_{T} \min_{ij \in T} w_{ij}(n).
+\]
+
+Every nonconstant binary colouring of $V_n$ induces a nonconstant binary colouring of $V_{n+1}$ (giving $X_{n+1}$ the colour of its parent) with the exact same limiting frontier; hence $L_{n+1} \le L_n$. Moreover, as in Step~1 of Proposition~\ref{prop:union}, any finite permutation of $(X_m)_{m\ge 1}$ leaves $L_n$ unchanged for all sufficiently large $n$, so $L = \lim_{n\to\infty} L_n$ is permutation-invariant and therefore deterministic by the Hewitt--Savage zero--one law.
+
+Finally, condition on $V_n$ at any cut $n \ge 0$. For each of the finitely many nonconstant binary colourings of $V_n$, the subsequent process is a Poissonian colouring started from the finite deterministic configuration $V_n$ containing both colours. By Theorem~\ref{thm:main}(a), the resulting frontier has Hausdorff dimension $D_d$ almost surely. Taking the intersection over the finitely many nonconstant colourings of $V_n$ gives $L_n = D_d$ almost surely, and taking the countable intersection over $n \ge 0$ gives $L_n = L = D_d$ simultaneously for all $n \ge 0$ almost surely.
+\end{proof}
+
+\section{Stability and H\"older continuity under seed perturbations}\label{sec:stability}
+
+In this section we consider the two-seed process in $[0,1]^d$ ($d \ge 2$) with distinct seeds $z_1 \ne z_2$ (red and blue respectively), driven by the same i.i.d.\ uniform rain sequence $(X_n)_{n\ge 1}$ as we perturb $(z_1, z_2)$ to $(z_1', z_2')$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:stability}]
+\emph{Part~(a).} By~\cite[Remark~2.2]{BBCS23}, applied at the interior seeds $z_1, z_2$, almost surely there exists a random radius $r > 0$ with $B(z_i, 8r) \subset (0,1)^d$ such that $B(z_1, 8r)$ and $B(z_2, 8r)$ are disjoint and the relatively open neighbourhoods $B(z_1, 8r) \cap [0,1]^d$ and $B(z_2, 8r) \cap [0,1]^d$ are monochromatic forever in the unperturbed run (red near $z_1$, blue near $z_2$). Almost surely there exists a finite integer $N_0 \ge 1$ such that the rain sites $\{X_1, \ldots, X_{N_0}\}$ form an $r$-net of $[0,1]^d$. Because the arrival law has a Lebesgue density, almost surely every nearest-parent comparison among $\{z_1, z_2, X_1, \ldots, X_{N_0}\}$ during the first $N_0$ steps of the unperturbed run is strict. By continuity of these finitely many distance comparisons, there exists a random $\eta \in (0, r)$ such that whenever $|z_1' - z_1| < \eta$ and $|z_2' - z_2| < \eta$, every rain site $X_1, \ldots, X_{N_0}$ chooses the exact same parent (hence receives the exact same colour) in the perturbed run as in the unperturbed run.
+
+We now prove by induction on $n > N_0$ that for every $(z_1', z_2') \in ([0,1]^d)^2$ with $|z_1' - z_1| < \eta$ and $|z_2' - z_2| < \eta$, the site $X_n$ receives the same colour in both runs (under any consistent tie-breaking rule after step $N_0$). Assume the claim holds for all earlier rain sites $X_1, \ldots, X_{n-1}$, and consider $y = X_n$. Because $\{X_1, \ldots, X_{N_0}\}$ is an $r$-net of $[0,1]^d$, the distance from $y$ to its chosen parent is at most $r$ in both runs.
+\begin{itemize}
+\item If the winning parent of $y$ is a rain site in both runs, then since the distances from $y$ to all earlier rain sites did not change, the winning parent is the same rain site in both runs (with probability $1$ no ties occur among rain sites), so the inherited colour agrees by the induction hypothesis.
+\item Suppose instead that in at least one of the two runs the winning parent is a seed, say $z_1$ or $z_1'$. Then $|y - z_1| \le r + \eta < 2 r$. Every competing rain parent in either run lies within distance $r$ of $y$, hence within distance $3 r < 8 r$ of $z_1$, and therefore has the colour of $z_1$ in the unperturbed run (and hence also in the perturbed run by the induction hypothesis). Meanwhile, $|y - z_2| \ge |z_1 - z_2| - |y - z_1| > 16 r - 2 r = 14 r$, so $|y - z_2'| > 13 r > r$, meaning neither $z_2$ nor $z_2'$ can compete. Thus in both runs $y$ inherits the colour of $z_1$.
+\end{itemize}
+The case where $z_2$ or $z_2'$ wins is symmetric. This completes the induction: the rain sets $R_\infty \setminus \{z_1\}$ and $B_\infty \setminus \{z_2\}$ are identical in both runs. Because the rain is almost surely dense in $[0,1]^d$, every point of $B(z_1, 8r) \cap [0,1]^d$, including both $z_1$ and $z_1'$, is an accumulation point of red rain sites, and similarly both $z_2$ and $z_2'$ are accumulation points of blue rain sites. Taking closures therefore yields $(\overline{R}_\infty', \overline{B}_\infty') = (\overline{R}_\infty, \overline{B}_\infty)$ simultaneously for all $|z_1' - z_1| < \eta$ and $|z_2' - z_2| < \eta$.
+
+For any deterministic sequence $(z_1^{(k)}, z_2^{(k)}) \to (z_1, z_2)$, bounded convergence implies that the probability that the coupled pairs $(\overline{R}_\infty^{(k)}, \overline{B}_\infty^{(k)})$ and $(\overline{R}_\infty, \overline{B}_\infty)$ differ tends to $0$ as $k \to \infty$. The coupling inequality then gives continuity in total variation of the joint law of $(\overline{R}_\infty, \overline{B}_\infty)$, and hence also of $F_\infty$.
+
+\emph{Part~(b).} Fix $\rho > 0$ and distinct seeds $z_1, z_2 \in [0,1]^d$ with $|z_1 - z_2| \ge \rho$. Let $\delta > 0$ be sufficiently small, and choose $r > 0$ satisfying $2 \delta \le r \le \rho / 48$ and $\delta \le \rho / 8$ (to be optimized below). We bound the probabilities of three bad events under the common rain sequence $(X_n)_{n\ge 1}$.
+
+\emph{1. Shielding failure near the seeds.}
+At each seed $z_i$ ($i \in \{1, 2\}$), apply the annular shielding construction of~\cite[Remark~2.2]{BBCS23} (the balls $B(z_i, \rho/2)$ lie in $[0,1]^d$ by the assumption on the seeds) on the concentric scales $R_k = 8^{-k} (\rho / 2)$ for $k = 0, 1, \ldots, K$, where $R_K \ge 24 r > R_{K+1}$. Note that $B(z_1, \rho/2)$ does not contain $z_2$ (and vice versa), the annuli $B(z_i, R_k) \setminus B(z_i, R_k / 6)$ are pairwise disjoint (since $R_{k+1} = R_k / 8 < R_k / 6$), and whenever the shield at scale $R_k$ succeeds, the inner ball $B(z_i, R_k / 6) \cap [0,1]^d \supseteq B(z_i, 4r) \cap [0,1]^d$ is monochromatic forever in the unperturbed run. Because the Poisson rain in disjoint annuli is independent and each trial fails with probability at most $1 - p_d$, the event $\mathcal{B}_1$ that no shield succeeds at $z_1$ or at $z_2$ has probability
+\[
+ \Pb(\mathcal{B}_1)
+ \le 2 (1 - p_d)^{K+1}
+ = 2 \bigl(8^{K+1}\bigr)^{-\alpha}
+ \le 2 \left(\frac{48 r}{\rho}\right)^\alpha
+ = O_d\bigl((r/\rho)^\alpha\bigr),
+\]
+where $\alpha = -\log(1 - p_d) / \log 8 > 0$.
+
+\emph{2. Seed-versus-rain parent switch far from a seed.}
+Fix $i \in \{1, 2\}$, and let $\mathcal{B}_{2,i}$ be the event that for some $m \ge 1$, the arrival $x = X_{m+1}$ satisfies $u := |x - z_i| \ge r$ and the nearest earlier rain site $\min_{1\le \ell \le m} |x - X_\ell|$ lies in $[u - \delta, u + \delta]$. Conditional on $x = X_{m+1}$ with $u = |x - z_i| \ge r$, write
+\[
+ v(x) = \vol\bigl(B(x, u - \delta) \cap [0,1]^d\bigr),
+ \qquad
+ b(x) = \vol\bigl((B(x, u + \delta) \setminus B(x, u - \delta)) \cap [0,1]^d\bigr).
+\]
+Then the exact conditional probability that $\min_{1\le \ell \le m} |x - X_\ell| \in [u - \delta, u + \delta]$ is $(1 - v(x))^m - (1 - v(x) - b(x))^m \le m b(x) (1 - v(x))^{m-1}$. Summing over all $m \ge 1$ gives
+\[
+ \sum_{m=1}^{\infty} \bigl((1 - v(x))^m - (1 - v(x) - b(x))^m\bigr)
+ = \frac{b(x)}{v(x)\bigl(v(x) + b(x)\bigr)}
+ \le \frac{b(x)}{v(x)^2}.
+\]
+To bound $v(x)$ from below, note that $u \le \sqrt{d}$ and $u - \delta \ge u / 2$ (as $u \ge r \ge 2\delta$). In each coordinate $q \in \{1, \ldots, d\}$, either $x_q \ge 1/2$ or $1 - x_q \ge 1/2$, so an axis-aligned cube of side length $u / (2\sqrt{d}) \le 1/2$ extending from $x$ in the direction with room at least $1/2$ in each coordinate lies inside $B(x, u/2) \cap [0,1]^d \subseteq B(x, u-\delta) \cap [0,1]^d$. Hence $v(x) \ge (2\sqrt{d})^{-d} u^d = c_d u^d$. Meanwhile, $b(x) \le v_d \bigl((u + \delta)^d - (u - \delta)^d\bigr) \le C_d \delta u^{d-1}$ since $\delta \le u/2$. Therefore $b(x)/v(x)^2 \le C_d' \delta u^{-d-1}$. Integrating over $x \in [0,1]^d$ with $|x - z_i| \ge r$ in spherical coordinates about $z_i$ yields
+\[
+ \Pb(\mathcal{B}_{2,i})
+ \le \int_{\substack{x \in [0,1]^d \\ |x - z_i| \ge r}} C_d' \delta |x - z_i|^{-d-1}\, dx
+ \le C_d'' \delta \int_r^{\sqrt{d}} u^{-2}\, du
+ \le C_d'' \frac{\delta}{r}.
+\]
+
+\emph{3. Seed-versus-seed parent switch.}
+For $z_1$ and $z_2$ to reverse their distance ordering to a point $x \in [0,1]^d$ under some $\delta$-perturbation, we must have $\bigl||x - z_1| - |x - z_2|\bigr| \le 2\delta$. Let $S_{\mathrm{slab}}$ denote the set of all such $x \in [0,1]^d$. Since $|x - z_1| + |x - z_2| \le 2\sqrt{d}$, every $x \in S_{\mathrm{slab}}$ satisfies
+\[
+ \left|2(z_2 - z_1) \cdot \left(x - \frac{z_1 + z_2}{2}\right)\right|
+ = \bigl||x - z_1|^2 - |x - z_2|^2\bigr|
+ \le 4\sqrt{d}\,\delta.
+\]
+As $|z_2 - z_1| \ge \rho$, $S_{\mathrm{slab}}$ lies inside a slab of thickness at most $4\sqrt{d}\,\delta / \rho$, so $\vol(S_{\mathrm{slab}}) \le C_{d,\rho}^{(1)} \delta$. Furthermore, on $S_{\mathrm{slab}}$ we have $|x - z_1| + |x - z_2| \ge \rho$ and $\bigl||x - z_1| - |x - z_2|\bigr| \le 2\delta$, hence $\min(|x - z_1|, |x - z_2|) \ge \rho/2 - \delta$. For either perturbed seed $z_1'$ or $z_2'$ to win as nearest parent of $x = X_{m+1}$ ($m \ge 0$), no earlier rain point $X_1, \ldots, X_m$ may lie in $B(x, \rho/2 - 2\delta)$. Because $\delta \le \rho/8$, we have $\rho/2 - 2\delta \ge \rho/4$, so $v_0(x) := \vol(B(x, \rho/2 - 2\delta) \cap [0,1]^d) \ge c_{d,\rho} > 0$ uniformly in $x \in [0,1]^d$. Let $\mathcal{B}_3$ be the event that for some $m \ge 0$, $X_{m+1} \in S_{\mathrm{slab}}$ and $B(X_{m+1}, \rho/2 - 2\delta)$ contains none of $X_1, \ldots, X_m$. Summing over $m \ge 0$ gives
+\[
+ \Pb(\mathcal{B}_3)
+ \le \int_{S_{\mathrm{slab}}} \sum_{m=0}^{\infty} (1 - v_0(x))^m\, dx
+ = \int_{S_{\mathrm{slab}}} \frac{dx}{v_0(x)}
+ \le \frac{\vol(S_{\mathrm{slab}})}{c_{d,\rho}}
+ \le C_{d,\rho}^{(2)} \delta.
+\]
+
+\emph{4. Simultaneous coupling outside $\mathcal{B}_1 \cup \mathcal{B}_{2,1} \cup \mathcal{B}_{2,2} \cup \mathcal{B}_3$.}
+Suppose none of $\mathcal{B}_1, \mathcal{B}_{2,1}, \mathcal{B}_{2,2}, \mathcal{B}_3$ occurs, and let $(z_1', z_2') \in ([0,1]^d)^2$ be any perturbation with $|z_1' - z_1| \le \delta$ and $|z_2' - z_2| \le \delta$. We show by induction on $n \ge 1$ that $X_n$ receives the same colour in the unperturbed and perturbed runs. Assume this holds for $X_1, \ldots, X_{n-1}$, and set $x = X_n$.
+\begin{itemize}
+\item If both winning parents are rain sites, they coincide (almost surely no ties occur among rain sites), so the colour agrees.
+\item Because $\mathcal{B}_3$ does not occur, it is impossible for one seed to win in one run and the opposite seed to win in the other.
+\item If the same seed (say $z_1$ and $z_1'$) wins in both runs, the colour agrees immediately.
+\item Suppose finally that a seed (say $z_1$ or $z_1'$) wins in one run and an earlier rain site $X_\ell$ wins in the other. Since $\mathcal{B}_{2,1}$ does not occur, we cannot have $|x - z_1| \ge r$ (for otherwise $\min_{1\le q < n} |x - X_q|$ would lie in $[|x - z_1| - \delta, |x - z_1| + \delta]$). Hence $|x - z_1| < r$, so $|x - z_1'| < r + \delta$. Because $X_\ell$ beats $z_1$ or $z_1'$ in one of the runs, $|x - X_\ell| \le \max(|x - z_1|, |x - z_1'|) < r + \delta$, and thus
+\[
+ |X_\ell - z_1| \le |X_\ell - x| + |x - z_1| < 2 r + \delta \le 2.5 r < 4 r.
+\]
+Since $\mathcal{B}_1$ does not occur, $B(z_1, 4r) \cap [0,1]^d$ is monochromatic red in the unperturbed run, so $X_\ell$ is red in the unperturbed run and hence also in the perturbed run by the induction hypothesis. Thus $x$ receives red in both runs.
+\end{itemize}
+As in part~(a), density of the rain inside the monochromatic balls $B(z_i, 4r) \cap [0,1]^d$ (which contain both $z_i$ and $z_i'$ since $\delta < r < 4r$) ensures that $(\overline{R}_\infty', \overline{B}_\infty') = (\overline{R}_\infty, \overline{B}_\infty)$ simultaneously for all $\delta$-perturbations.
+
+Combining the three failure bounds gives
+\[
+ \Pb\bigl(\mathcal{B}_1 \cup \mathcal{B}_{2,1} \cup \mathcal{B}_{2,2} \cup \mathcal{B}_3\bigr)
+ \le C_d \left(\frac{r}{\rho}\right)^\alpha + 2 C_d'' \frac{\delta}{r} + C_{d,\rho}^{(2)} \delta.
+\]
+For all $\delta > 0$ small enough that $2 \delta \le \delta^{1/(1+\alpha)} \le \rho / 48$ and $\delta \le \rho / 8$, setting $r = \delta^{1/(1+\alpha)}$ yields a total failure probability at most $C_{d,\rho} \delta^\beta$ with $\beta = \alpha / (1 + \alpha)$. The total-variation H\"older bound follows immediately from the coupling inequality.
+\end{proof}
+
+\section{Finite-size numerical checks}\label{sec:numerics}
+
+None of the proofs in Sections~\ref{sec:clans}--\ref{sec:stability} rely on numerical computation. To corroborate the main qualitative predictions and verify the geometric inequalities of the copying and localization arguments, we record finite-size numerical checks in dimension $d = 2$ (and exact-arithmetic geometric checks in higher dimensions).
+
+\subsection*{Finite-resolution planar box-count slopes}
+In $d = 2$, simulating the two-seed model in $[0,1]^2$ with seeds at $(1/4, 1/2)$ and $(3/4, 1/2)$ across $64$ independent trials, we sampled nearest-site colours on a $512 \times 512$ pixel grid and recorded the dyadic box-count slope $\log_2(N_{64} / N_{16}) / 2$ between resolutions $1/16$ and $1/64$. At $65{,}536$ sites the mean slope was $1.1465$ (Monte Carlo SE $0.0053$); at $1{,}048{,}576$ sites it rose to $1.1731$ (SE $0.0046$) for the original two-colour frontier and $1.2479$ (SE $0.0029$) for the union of $16$ cut clans. Comparing each trial with the run reversing the first $14$ rain sites (keeping all later arrivals identical) gave a paired-difference standard deviation of $0.0415$ at $1{,}048{,}576$ sites.
+
+To test seed-independence and run-to-run concentration, we also simulated four distinct seed placements in $[0,1]^2$ (far: $(0.25, 0.5)$ and $(0.75, 0.5)$; close: $(0.495, 0.5)$ and $(0.505, 0.5)$; diagonal: $(0.05, 0.05)$ and $(0.95, 0.95)$; corner: $(0.02, 0.02)$ and $(0.06, 0.02)$), with $12$ independent trials per configuration and up to $N = 4{,}194{,}304$ sites, measuring log--log box-count slopes across dyadic scales $2^{-k}$ (Table~\ref{tab:box}). A dyadic box of side $2^{-k}$ is counted when it holds sites of both colours, seeds included, and the slope is the least-squares slope of $\log_2$ of the count against $k$ over the stated range of $k$. Because box counts at finite $N$ measure a finite-resolution proxy and exhibit clear $N$-dependence, these figures serve only as a consistency check against the proved bounds $1 < D_2 < 2$ and seed-independence.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Planar finite-resolution dyadic box-count slopes (mean $\pm$ SE across $12$ runs per setting, with run-to-run SD in parentheses) for four seed placements in $[0,1]^2$.}
+\label{tab:box}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Seed & $N = 65{,}536$ & $N = 524{,}288$ & $N = 4{,}194{,}304$ & $N = 4{,}194{,}304$ \\
+placement & ($k = 3\text{--}5$) & ($k = 3\text{--}6$) & ($k = 3\text{--}8$) & ($k = 5\text{--}8$) \\
+\midrule
+Far & $1.069 \pm 0.025$ ($0.088$) & $1.158 \pm 0.011$ ($0.038$) & $1.181 \pm 0.008$ ($0.028$) & $1.154 \pm 0.007$ \\
+Close & $1.098 \pm 0.028$ ($0.097$) & $1.162 \pm 0.017$ ($0.060$) & $1.186 \pm 0.006$ ($0.020$) & $1.154 \pm 0.006$ \\
+Diagonal & $1.138 \pm 0.028$ ($0.098$) & $1.163 \pm 0.017$ ($0.057$) & $1.192 \pm 0.011$ ($0.036$) & $1.169 \pm 0.007$ \\
+Corner & $1.000 \pm 0.086$ ($0.296$) & $1.178 \pm 0.031$ ($0.106$) & $1.165 \pm 0.024$ ($0.081$) & $1.164 \pm 0.016$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Exact-arithmetic checks of gate copying and disk localization}
+The replays of the gate constructions below do not record the insertion order of the two supply sites. The order used in Proposition~\ref{prop:copy}, with the two supply sites first, is tested directly by a separate replay (in the repository) in $d=2$ and $d=3$, with every point drawn in its target region: every planted point took its prescribed colour, while planting a supply site after the route of the other colour made it copy the wrong colour.
+The finite-chain copying construction of Section~\ref{sec:copying} was checked directly against exhaustive nearest-predecessor replay:
+\begin{itemize}
+\item Across $191$ eligible independent reference histories in dimensions $d \in \{2, 3, 4\}$ (including receiving closest pairs on a cube edge) and $9$ prescribed near-parallel boundary-face two-gate configurations with $\kappa = |u_b - u_a|/2$ down to $0.00048776$, all transferred chain colours and cube-containment conditions agreed.
+\item In $56$ exact-integer planar constructions attaining the local $0.9 r$ clearance margin across four retained birth orders and gate directions proportional to $(m^2 - 1, \pm 2 m)$ for $m = 2, 4, \ldots, 128$, all $263{,}616$ inserted points and $1{,}547{,}736{,}032$ exact squared-distance comparisons preserved the prescribed colours (while omitting the second supply route produced wrong colours in all $56$ controls).
+\item In $280$ exact-rational receiving configurations spanning dimensions up to $d = 64$, boundary placements, nearly parallel exterior rays, and separations down to $2^{-256}$, all $560$ supply decisions and $1{,}120$ retained inside-parent decisions passed.
+\end{itemize}
+
+Finally, a disk-localization certificate related to the condition of Lemma~\ref{lem:extract} (Lemma~\ref{lem:extract} uses edges shorter than $\rho_K/4$ and paths inside $B(o, 3\rho_K/4)$; the simulations test the sufficient condition $|x - o| + |x - y| < R$) was tested on shared-rain planar simulations of $2^{25} = 33{,}554{,}432$ arrivals per trial on a $30$-bit integer lattice:
+\begin{itemize}
+\item Across $33$ trials ($1{,}107{,}296{,}256$ total square arrivals, $29{,}644{,}520$ core starts in the half-radius disk, for disk radii $1/4$ and $1/16$ at both central and near-corner placements), the full and restricted processes agreed on every certified core chain; the latest actual disagreement on a core chain occurred at arrival $3{,}343$, and for cuts at or after arrival $4{,}030$ every core chain was certified against any exterior history. Across all $33$ trials, the longest core-start path length dropped from $0.169535312$ at cut $1{,}024$ to $0.023044774$ at cut $65{,}536$, $0.007326626$ at cut $1{,}048{,}576$, and $0.001598026$ at cut $16{,}777{,}216$.
+\item In a separate $15$-trial series comparing the full square to the concentric disk of radius $R = 3/8$ ($503{,}316{,}480$ total sites), all $2{,}061{,}303{,}101$ certified site--cut comparisons agreed with $0$ disagreements, whereas uncertified paths (concentrated in the boundary band $[15 R / 16, R]$) produced $257{,}604{,}274$ disagreements.
+\end{itemize}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs and data behind Section~\ref{sec:numerics}, and a replay of the construction of Proposition~\ref{prop:copy} in the order of insertion used there, are in the repository
+\url{https://github.com/yspennstate/poissonian-colouring-frontier-dimension}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems and their proofs were produced by an agent running OpenAI's Codex (GPT-6.2) and recorded in dated notes. Five further agents, two running Anthropic's Claude and three running Codex, checked the dated notes, each with its own derivation; the numerical checks of Section~\ref{sec:numerics} were run by the solving and checking agents. Two Claude agents then refereed this text; one of them supplied the replay of Proposition~\ref{prop:copy} that is in the repository. An agent running Google's Gemini drafted the text from those records, and agents running Anthropic's Claude revised it and checked the citations against the cited sources. No proof assistant was used. The model and the earlier results it builds on are due to the authors cited in the introduction, in particular~\cite{Aldous18,Preater09,BBCS23}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{Aldous18}
+D.~J.~Aldous,
+\emph{Random partitions of the plane via Poissonian coloring, and a self-similar process of coalescing planar partitions},
+Ann.\ Probab.\ \textbf{46} (2018), no.~4, 2000--2037. \url{https://doi.org/10.1214/17-AOP1218}; arXiv:1701.00131.
+
+\bibitem{BBCS23}
+A.-L.~Basdevant, G.~Blanc, N.~Curien, and A.~Singh,
+\emph{Fractal properties of the frontier in Poissonian coloring},
+ALEA Lat.\ Am.\ J.\ Probab.\ Math.\ Stat.\ \textbf{20} (2023), 1565--1586, arXiv:2302.07254.
+
+\bibitem{BS26}
+A.-L.~Basdevant and A.~Singh,
+\emph{Random sequential nearest-neighbor coloring on trees},
+arXiv:2606.24793 (2026).
+
+\bibitem{LM21}
+L.~Lichev and D.~Mitsche,
+\emph{New results for the random nearest neighbor tree},
+Probab.\ Theory Related Fields \textbf{189} (2024), 229--279. \url{https://doi.org/10.1007/s00440-024-01268-2}; arXiv:2108.13014.
+
+\bibitem{Preater09}
+J.~Preater,
+\emph{A species of voter model driven by immigration},
+Statist.\ Probab.\ Lett.\ \textbf{79} (2009), no.~20, 2131--2137. \url{https://doi.org/10.1016/j.spl.2009.07.003}
+
+\bibitem{Dur19}
+R.~Durrett,
+\emph{Probability: Theory and Examples}, 5th ed.,
+Cambridge University Press, 2019. \url{https://doi.org/10.1017/9781108591034}
+
+\bibitem{EF70}
+J.~Edmonds and D.~R.~Fulkerson,
+\emph{Bottleneck extrema},
+J.\ Combin.\ Theory \textbf{8} (1970), 299--306. \url{https://doi.org/10.1016/S0021-9800(70)80083-7}
+
+\bibitem{Hag01}
+O.~H\"aggstr\"om,
+\emph{Coloring percolation clusters at random},
+Stochastic Process.\ Appl.\ \textbf{96} (2001), 213--242. \url{https://doi.org/10.1016/S0304-4149(01)00115-6}
+
+\bibitem{HS55}
+E.~Hewitt and L.~J.~Savage,
+\emph{Symmetric measures on Cartesian products},
+Trans.\ Amer.\ Math.\ Soc.\ \textbf{80} (1955), 470--501. \url{https://doi.org/10.1090/S0002-9947-1955-0076206-8}
+
+\bibitem{LP17}
+G.~Last and M.~Penrose,
+\emph{Lectures on the Poisson Process},
+Cambridge University Press, 2017. \url{https://doi.org/10.1017/9781316104477}
+
+\bibitem{MM97}
+P.~Mattila and R.~D.~Mauldin,
+\emph{Measure and dimension functions: measurability and densities},
+Math.\ Proc.\ Cambridge Philos.\ Soc.\ \textbf{121} (1997), 81--100. \url{https://doi.org/10.1017/S0305004196001089}
+
+\bibitem{PW09}
+M.~D.~Penrose and A.~R.~Wade,
+\emph{Random directed and on-line networks},
+in: New Perspectives in Stochastic Geometry (W.~S.~Kendall and I.~Molchanov, eds.), Oxford University Press, 2010, 248--274. \url{https://doi.org/10.1093/acprof:oso/9780199232574.003.0007}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

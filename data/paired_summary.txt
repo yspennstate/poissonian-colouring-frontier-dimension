@@ -1,0 +1,10 @@
+65536 sites, average of log2(count_64/count_16)/2 over 64 trials.
+original: mean 1.146463, seed-to-seed SD 0.042085, MC SE 0.005261
+reversed: mean 1.144646, seed-to-seed SD 0.049096, MC SE 0.006137
+all_clans: mean 1.219640, seed-to-seed SD 0.023943, MC SE 0.002993
+paired difference: mean 0.001817, seed-to-seed SD 0.040973, MC SE 0.005122
+1048576 sites, average of log2(count_64/count_16)/2 over 64 trials.
+original: mean 1.173107, seed-to-seed SD 0.036854, MC SE 0.004607
+reversed: mean 1.174726, seed-to-seed SD 0.046902, MC SE 0.005863
+all_clans: mean 1.247866, seed-to-seed SD 0.022981, MC SE 0.002873
+paired difference: mean -0.001618, seed-to-seed SD 0.041488, MC SE 0.005186

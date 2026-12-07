@@ -1,0 +1,3 @@
+cases=280 inside_parent_decisions=1120 supply_decisions=560
+min_clearance_over_r=2.10843959e-83 min_squared_parent_gap_over_hr_squared=7.83662901e-39
+max_sufficient_subdivisions_per_segment=94856879503209427290989350919117134113398771438092750061123652819282435801036390401

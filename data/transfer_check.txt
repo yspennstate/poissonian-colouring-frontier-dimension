@@ -1,0 +1,6 @@
+2 {'tested': 54, 'single-colour core': 16}
+3 {'tested': 68, 'single-colour core': 2}
+4 {'tested': 69, 'single-colour core': 1}
+smallest half-distance of ray directions 0.1947312593762181
+largest receiving history 129
+All finite ancestral colour and cube containment tests passed.

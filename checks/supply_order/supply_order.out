@@ -1,0 +1,24 @@
+global (closest pair, r=0.2)   order a,b,V1,W1,XI,XJ   LITERAL planted  40363  wrong  20181  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+global (closest pair, r=0.2)   order a,b,V1,W1,XI,XJ   FIXED   planted  40363  wrong      0  
+global (closest pair, r=0.2)   order b,a,W1,V1,XJ,XI   LITERAL planted  40363  wrong  20181  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+global (closest pair, r=0.2)   order b,a,W1,V1,XJ,XI   FIXED   planted  40363  wrong      0  
+global (closest pair, r=0.2)   order a,V1,b,W1,XI,XJ   LITERAL planted  40363  wrong  20181  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+global (closest pair, r=0.2)   order a,V1,b,W1,XI,XJ   FIXED   planted  40363  wrong      0  
+global (closest pair, r=0.2)   order b,W1,a,V1,XJ,XI   LITERAL planted  40363  wrong  20181  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+global (closest pair, r=0.2)   order b,W1,a,V1,XJ,XI   FIXED   planted  40363  wrong      0  
+local 0.9r margins (r=0.2)     order a,b,V1,W1,XI,XJ   LITERAL planted  40363  wrong  20181  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+local 0.9r margins (r=0.2)     order a,b,V1,W1,XI,XJ   FIXED   planted  40363  wrong      0  
+local 0.9r margins (r=0.2)     order b,a,W1,V1,XJ,XI   LITERAL planted  40363  wrong  20181  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+local 0.9r margins (r=0.2)     order b,a,W1,V1,XJ,XI   FIXED   planted  40363  wrong      0  
+local 0.9r margins (r=0.2)     order a,V1,b,W1,XI,XJ   LITERAL planted  40363  wrong  20181  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+local 0.9r margins (r=0.2)     order a,V1,b,W1,XI,XJ   FIXED   planted  40363  wrong      0  
+local 0.9r margins (r=0.2)     order b,W1,a,V1,XJ,XI   LITERAL planted  40363  wrong  20181  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.1999 r, nearest right-colour 0.3002 r
+local 0.9r margins (r=0.2)     order b,W1,a,V1,XJ,XI   FIXED   planted  40363  wrong      0  
+boundary pair (r=0.05)         order a,b,V1,W1,XI,XJ   LITERAL planted  40393  wrong  20196  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.2001 r, nearest right-colour 0.2977 r
+boundary pair (r=0.05)         order a,b,V1,W1,XI,XJ   FIXED   planted  40393  wrong      0  
+boundary pair (r=0.05)         order b,a,W1,V1,XJ,XI   LITERAL planted  40393  wrong  20196  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.2001 r, nearest right-colour 0.3024 r
+boundary pair (r=0.05)         order b,a,W1,V1,XJ,XI   FIXED   planted  40393  wrong      0  
+boundary pair (r=0.05)         order a,V1,b,W1,XI,XJ   LITERAL planted  40393  wrong  20196  first wrong: b-route[0] (=s_B) got R (want B); nearest wrong-colour site 0.2000 r, nearest right-colour 0.2977 r
+boundary pair (r=0.05)         order a,V1,b,W1,XI,XJ   FIXED   planted  40393  wrong      0  
+boundary pair (r=0.05)         order b,W1,a,V1,XJ,XI   LITERAL planted  40393  wrong  20196  first wrong: a-route[0] (=s_R) got B (want R); nearest wrong-colour site 0.2000 r, nearest right-colour 0.3024 r
+boundary pair (r=0.05)         order b,W1,a,V1,XJ,XI   FIXED   planted  40393  wrong      0  
