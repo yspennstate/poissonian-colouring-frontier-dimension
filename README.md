@@ -1,5 +1,7 @@
 # A deterministic Hausdorff dimension for the frontier in Poissonian colouring
 
+Zenodo: [doi:10.5281/zenodo.24913203](https://doi.org/10.5281/zenodo.24913203) (all versions).
+
 Yitzchak Shmalo
 
 `main.tex` and `main.pdf` are the paper. The other folders hold the numerical checks of Section 6:
