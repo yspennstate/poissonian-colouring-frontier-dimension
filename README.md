@@ -4,7 +4,7 @@ Zenodo: [doi:10.5281/zenodo.24913203](https://doi.org/10.5281/zenodo.24913203) (
 
 Yitzchak Shmalo
 
-`main.tex` and `main.pdf` are the paper. The other folders hold the numerical checks of Section 6:
+`main.tex` and [`main.pdf`](main.pdf) are the paper. The other folders hold the numerical checks of Section 6:
 
 - `code/paired_frontiers.cpp`, `code/summarize_pairs.py`, `data/paired_frontiers.csv`, `data/paired_summary.txt`: planar box-count slopes of the two-colour frontier and of the union of cut clans, and the paired comparison with reversed early rain.
 - `code/check_transfer.py`, `code/check_gate_edges.py`, `data/transfer_check.txt`, `data/gate_edges.txt`: exact checks of the finite-chain transfer and of the gate edges.
